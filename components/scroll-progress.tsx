@@ -35,7 +35,7 @@ export function ScrollProgress() {
       ref={barRef}
       aria-hidden="true"
       className="fixed left-0 top-0 z-50 h-0.5 w-full origin-left scale-x-0"
-      style={{ background: "linear-gradient(90deg, var(--gold), var(--teal), var(--violet))" }}
+      style={{ background: "linear-gradient(90deg, var(--gold), var(--teal))" }}
     />
   );
 }

@@ -16,7 +16,7 @@ export function SiteFooter() {
             href={profile.linkedin}
             target="_blank"
             rel="noreferrer"
-            className="transition hover:text-[var(--blue-2)]"
+            className="transition hover:text-[var(--gold-2)]"
           >
             LinkedIn
           </a>

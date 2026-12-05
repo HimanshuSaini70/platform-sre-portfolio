@@ -9,7 +9,8 @@
   --mute: #8a8378;
   --gold: #c9a56a;
   --gold-2: #e0c48a;
-  --line: rgba(201, 165, 106, 0.22);
+  /* console hairline — neutral, not gold-tinted */
+  --line: rgba(233, 226, 214, 0.09);
 
   /* vibrant accent system — each major section gets its own hue */
   --teal: #2dd4bf;
@@ -56,10 +57,9 @@ body {
   color: var(--bone);
   font-family: var(--font-sans), ui-sans-serif, system-ui, sans-serif;
   background-image:
-    radial-gradient(ellipse 70% 45% at 6% -6%, rgba(201, 165, 106, 0.14), transparent 55%),
-    radial-gradient(ellipse 55% 40% at 100% 4%, rgba(45, 212, 191, 0.1), transparent 52%),
-    radial-gradient(ellipse 60% 45% at 90% 60%, rgba(167, 139, 250, 0.09), transparent 55%),
-    radial-gradient(ellipse 50% 35% at 0% 75%, rgba(251, 113, 133, 0.07), transparent 55%),
+    radial-gradient(ellipse 70% 45% at 6% -6%, rgba(201, 165, 106, 0.13), transparent 55%),
+    radial-gradient(ellipse 55% 40% at 100% 4%, rgba(45, 212, 191, 0.09), transparent 52%),
+    radial-gradient(ellipse 50% 35% at 0% 80%, rgba(45, 212, 191, 0.05), transparent 55%),
     linear-gradient(180deg, #0a0908 0%, #0c0b09 40%, #090807 100%);
   min-height: 100%;
 }
@@ -77,6 +77,10 @@ body::before {
 ::selection {
   background: rgba(201, 165, 106, 0.28);
   color: var(--bone);
+}
+
+p {
+  text-wrap: pretty;
 }
 
 .display {
@@ -239,20 +243,26 @@ body::before {
 }
 
 .grad-text {
-  background: linear-gradient(100deg, var(--gold-2), var(--teal-2) 55%, var(--violet-2));
+  background: linear-gradient(100deg, var(--gold-2), var(--teal-2));
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
 }
 
+/* Console elevation: no colored glows — hairline brightens, surface lifts. */
 .panel-glow {
   position: relative;
-  transition: border-color 0.25s ease, transform 0.25s ease, box-shadow 0.25s ease;
+  transition: border-color 0.15s ease-out, transform 0.15s ease-out, background-color 0.15s ease-out;
 }
 
 .panel-glow:hover {
   transform: translateY(-2px);
-  box-shadow: 0 18px 40px -22px var(--glow-color, rgba(201, 165, 106, 0.45));
+  border-color: rgba(201, 165, 106, 0.4);
+  background-color: rgba(255, 255, 255, 0.02);
+}
+
+.tabular {
+  font-variant-numeric: tabular-nums;
 }
 
 .chip {

@@ -1,4 +1,3 @@
-import type { CSSProperties } from "react";
 import { BackToTop } from "@/components/back-to-top";
 import { CountUp } from "@/components/count-up";
 import { Pipeline } from "@/components/pipeline";
@@ -22,16 +21,9 @@ import {
   stack,
 } from "@/lib/content";
 
-// One accent per numbered section — keeps the editorial rhythm but reads as
-// alive rather than a single monochrome gold wash.
-const metricAccents = ["var(--gold)", "var(--teal)", "var(--violet)", "var(--coral)"];
-const ownershipAccents = ["var(--teal)", "var(--blue)", "var(--violet)", "var(--coral)"];
-const studyAccents = ["var(--violet)", "var(--blue)", "var(--coral)", "var(--teal)"];
-const jobDots = ["var(--gold)", "var(--teal)"];
-
-function glow(color: string): CSSProperties {
-  return { "--glow-color": `${color}33` } as CSSProperties;
-}
+// Console palette: one signature accent (gold) plus semantic status colors.
+// Current role = teal "operational", past role = muted.
+const jobDots = ["var(--teal)", "var(--mute)"];
 
 function ToolChip({ label }: { label: string }) {
   const tool = getToolIcon(label);
@@ -80,15 +72,15 @@ export default function Home() {
             </a>
             <a
               href="#services"
-              className="rounded-sm border border-[var(--teal)]/40 px-6 py-3 text-[0.72rem] uppercase tracking-[0.22em] text-[var(--teal-2)] transition hover:border-[var(--teal)] hover:bg-[var(--teal)]/10"
+              className="rounded-sm border border-[var(--gold)]/40 px-6 py-3 text-[0.72rem] uppercase tracking-[0.22em] text-[var(--gold)] transition hover:border-[var(--gold)] hover:bg-[var(--gold)]/10"
             >
               Hire me for a project
             </a>
             <a
               href="#work"
-              className="rounded-sm border border-[var(--line)] px-6 py-3 text-[0.72rem] uppercase tracking-[0.22em] text-[var(--bone-dim)] transition hover:border-[var(--gold)] hover:text-[var(--gold)]"
+              className="px-2 py-3 font-mono text-[0.72rem] uppercase tracking-[0.22em] text-[var(--mute)] transition hover:text-[var(--gold)]"
             >
-              See the work
+              See the work →
             </a>
           </div>
         </section>
@@ -110,29 +102,26 @@ export default function Home() {
             </p>
           </div>
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            {metrics.map((m, i) => {
-              const accent = metricAccents[i % metricAccents.length];
-              return (
-                <Reveal key={m.label} delay={i * 90} className="h-full">
-                  <article className="panel panel-glow h-full p-6" style={glow(accent)}>
-                    <p className="display metric-num text-4xl md:text-5xl" style={{ color: accent }}>
-                      <CountUp value={m.value} />
-                      <span className="ml-1 text-lg italic text-[var(--mute)]">{m.unit}</span>
-                    </p>
-                    <p className="mt-4 text-sm uppercase tracking-[0.16em] text-[var(--bone)]">
-                      {m.label}
-                    </p>
-                    <p className="mt-3 text-sm leading-relaxed text-[var(--mute)]">{m.detail}</p>
-                  </article>
-                </Reveal>
-              );
-            })}
+            {metrics.map((m, i) => (
+              <Reveal key={m.label} delay={i * 90} className="h-full">
+                <article className="panel panel-glow h-full p-6">
+                  <p className="display metric-num text-4xl text-[var(--gold)] md:text-5xl">
+                    <CountUp value={m.value} />
+                    <span className="ml-1 text-lg italic text-[var(--mute)]">{m.unit}</span>
+                  </p>
+                  <p className="mt-4 text-sm uppercase tracking-[0.16em] text-[var(--bone)]">
+                    {m.label}
+                  </p>
+                  <p className="mt-3 text-sm leading-relaxed text-[var(--mute)]">{m.detail}</p>
+                </article>
+              </Reveal>
+            ))}
           </div>
         </section>
 
         <section id="craft" className="border-y border-[var(--line)] bg-[var(--ink-2)]/60">
           <div className="mx-auto max-w-6xl px-6 py-20 md:px-8 md:py-24">
-            <p className="font-mono text-[0.68rem] uppercase tracking-[0.3em] text-[var(--teal)]">
+            <p className="font-mono text-[0.68rem] uppercase tracking-[0.3em] text-[var(--gold)]">
               02 — Operating model
             </p>
             <h2 className="display mt-3 max-w-2xl text-4xl text-[var(--bone)] md:text-5xl">
@@ -142,28 +131,23 @@ export default function Home() {
               Platform engineering as a single thread: design, automate, secure, observe. The same
               person who writes the Helm chart answers the page.
             </p>
-            <Pipeline stages={ownership} accents={ownershipAccents} />
+            <Pipeline stages={ownership} />
           </div>
         </section>
 
         <section id="work" className="mx-auto max-w-6xl px-6 py-20 md:px-8 md:py-24">
-          <p className="font-mono text-[0.68rem] uppercase tracking-[0.3em] text-[var(--violet)]">
+          <p className="font-mono text-[0.68rem] uppercase tracking-[0.3em] text-[var(--gold)]">
             03 — Selected work
           </p>
           <h2 className="display mt-3 text-4xl text-[var(--bone)] md:text-5xl">
             Case studies, not a tool dump
           </h2>
           <div className="mt-16 space-y-20">
-            {caseStudies.map((study, index) => {
-              const accent = studyAccents[index % studyAccents.length];
-              return (
-                <Reveal key={study.id}>
+            {caseStudies.map((study, index) => (
+              <Reveal key={study.id}>
                 <article id={study.id} className="grid gap-10 lg:grid-cols-[0.9fr_1.1fr]">
                   <div>
-                    <p
-                      className="font-mono text-[0.68rem] uppercase tracking-[0.24em]"
-                      style={{ color: accent }}
-                    >
+                    <p className="font-mono text-[0.68rem] uppercase tracking-[0.24em] text-[var(--gold)]">
                       {String(index + 1).padStart(2, "0")} · {study.kicker}
                     </p>
                     <h3 className="display mt-4 text-3xl leading-tight text-[var(--bone)] md:text-4xl">
@@ -172,16 +156,14 @@ export default function Home() {
                     <p className="mt-5 text-[var(--bone-dim)] leading-relaxed">{study.lede}</p>
                     <div className="mt-8 grid grid-cols-2 gap-4">
                       {study.impact.map((i) => (
-                        <div key={i.note} className="border-l pl-4" style={{ borderColor: `${accent}66` }}>
-                          <p className="display text-2xl" style={{ color: accent }}>
-                            {i.stat}
-                          </p>
+                        <div key={i.note} className="border-l border-[var(--line)] pl-4">
+                          <p className="display metric-num text-2xl text-[var(--gold)]">{i.stat}</p>
                           <p className="mt-1 text-xs leading-relaxed text-[var(--mute)]">{i.note}</p>
                         </div>
                       ))}
                     </div>
                   </div>
-                  <div className="panel panel-glow p-7 md:p-9" style={glow(accent)}>
+                  <div className="panel panel-glow p-7 md:p-9">
                     <div className="space-y-4 text-sm leading-relaxed text-[var(--bone-dim)]">
                       {study.narrative.map((p) => (
                         <p key={p}>{p}</p>
@@ -194,15 +176,14 @@ export default function Home() {
                     </div>
                   </div>
                 </article>
-                </Reveal>
-              );
-            })}
+              </Reveal>
+            ))}
           </div>
         </section>
 
         <section id="stack" className="border-y border-[var(--line)] bg-[var(--ink-2)]/50">
           <div className="mx-auto max-w-6xl px-6 py-20 md:px-8 md:py-24">
-            <p className="font-mono text-[0.68rem] uppercase tracking-[0.3em] text-[var(--blue)]">
+            <p className="font-mono text-[0.68rem] uppercase tracking-[0.3em] text-[var(--gold)]">
               04 — Instruments
             </p>
             <h2 className="display mt-3 text-4xl text-[var(--bone)] md:text-5xl">
@@ -215,7 +196,7 @@ export default function Home() {
               {stack.map((group, i) => (
                 <Reveal key={group.group} delay={(i % 3) * 90} className="h-full">
                 <article className="panel panel-glow h-full p-6">
-                  <h3 className="font-mono text-[0.68rem] uppercase tracking-[0.22em] text-[var(--blue-2)]">
+                  <h3 className="font-mono text-[0.68rem] uppercase tracking-[0.22em] text-[var(--mute)]">
                     {group.group}
                   </h3>
                   <ul className="mt-4 space-y-2.5 text-sm text-[var(--bone-dim)]">
@@ -250,7 +231,7 @@ export default function Home() {
         <section id="services" className="mx-auto max-w-6xl px-6 py-20 md:px-8 md:py-24">
           <div className="mb-12 flex items-end justify-between gap-6">
             <div>
-              <p className="font-mono text-[0.68rem] uppercase tracking-[0.3em] text-[var(--coral)]">
+              <p className="font-mono text-[0.68rem] uppercase tracking-[0.3em] text-[var(--gold)]">
                 05 — For organizations
               </p>
               <h2 className="display mt-3 max-w-2xl text-4xl text-[var(--bone)] md:text-5xl">
@@ -265,10 +246,10 @@ export default function Home() {
           <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {services.map((s, i) => (
               <Reveal key={s.title} delay={(i % 3) * 90} className="h-full">
-              <article className="panel panel-glow flex h-full flex-col p-6" style={glow(s.accent)}>
+              <article className="panel panel-glow flex h-full flex-col p-6">
                 <span
                   className="dot mb-4"
-                  style={{ background: s.accent, boxShadow: `0 0 14px ${s.accent}` }}
+                  style={{ background: "var(--gold)", boxShadow: "0 0 14px rgba(201, 165, 106, 0.8)" }}
                 />
                 <h3 className="display text-xl text-[var(--bone)]">{s.title}</h3>
                 <p className="mt-3 flex-1 text-sm leading-relaxed text-[var(--mute)]">{s.copy}</p>
@@ -292,7 +273,7 @@ export default function Home() {
             </p>
             <a
               href="#contact"
-              className="rounded-sm bg-[var(--coral)] px-5 py-2.5 text-[0.7rem] uppercase tracking-[0.2em] text-[var(--ink)] transition hover:bg-[var(--coral-2)]"
+              className="rounded-sm bg-[var(--gold)] px-5 py-2.5 text-[0.7rem] uppercase tracking-[0.2em] text-[var(--ink)] transition hover:bg-[var(--gold-2)]"
             >
               Let&apos;s talk
             </a>
@@ -304,7 +285,7 @@ export default function Home() {
             <div className="grid gap-16 lg:grid-cols-2">
               <Reveal>
               <div>
-                <p className="font-mono text-[0.68rem] uppercase tracking-[0.3em] text-[var(--amber)]">
+                <p className="font-mono text-[0.68rem] uppercase tracking-[0.3em] text-[var(--gold)]">
                   06 — Path
                 </p>
                 <h2 className="display mt-3 text-4xl text-[var(--bone)]">Experience</h2>
@@ -313,7 +294,10 @@ export default function Home() {
                     const dot = jobDots[i % jobDots.length];
                     return (
                       <li key={job.company} className="grid grid-cols-[auto_1fr] gap-5">
-                        <span className="mt-2 h-2 w-2 rounded-full" style={{ background: dot }} />
+                        <span
+                          className={`mt-2 h-2 w-2 rounded-full${i === 0 ? " pulse-dot" : ""}`}
+                          style={{ background: dot }}
+                        />
                         <div>
                           <p className="display text-2xl text-[var(--bone)]">{job.company}</p>
                           <p className="mt-1 text-sm" style={{ color: dot }}>
@@ -331,7 +315,7 @@ export default function Home() {
               </Reveal>
               <Reveal delay={120}>
               <div>
-                <p className="font-mono text-[0.68rem] uppercase tracking-[0.3em] text-[var(--violet)]">
+                <p className="font-mono text-[0.68rem] uppercase tracking-[0.3em] text-[var(--gold)]">
                   07 — Proof
                 </p>
                 <h2 className="display mt-3 text-4xl text-[var(--bone)]">Credentials</h2>
@@ -367,11 +351,11 @@ export default function Home() {
               <a className="text-[var(--gold)] hover:text-[var(--gold-2)]" href={`mailto:${profile.email}`}>
                 {profile.email}
               </a>
-              <a className="text-[var(--bone-dim)] hover:text-[var(--teal-2)]" href={`tel:+917000533408`}>
+              <a className="text-[var(--bone-dim)] transition hover:text-[var(--gold-2)]" href={`tel:+917000533408`}>
                 {profile.phone}
               </a>
               <a
-                className="text-[var(--bone-dim)] hover:text-[var(--blue-2)]"
+                className="text-[var(--bone-dim)] transition hover:text-[var(--gold-2)]"
                 href={profile.linkedin}
                 target="_blank"
                 rel="noreferrer"
@@ -379,7 +363,7 @@ export default function Home() {
                 LinkedIn
               </a>
               <a
-                className="text-[var(--bone-dim)] hover:text-[var(--violet-2)]"
+                className="text-[var(--bone-dim)] transition hover:text-[var(--gold-2)]"
                 href={profile.github}
                 target="_blank"
                 rel="noreferrer"
@@ -387,7 +371,7 @@ export default function Home() {
                 GitHub
               </a>
               <a
-                className="text-[var(--bone-dim)] hover:text-[var(--coral-2)]"
+                className="text-[var(--bone-dim)] transition hover:text-[var(--gold-2)]"
                 href={profile.resume}
                 download
               >
