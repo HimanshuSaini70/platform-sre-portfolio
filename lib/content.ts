@@ -155,6 +155,27 @@ export const stack = [
   },
 ];
 
+export const marqueeTools = [
+  "Kubernetes",
+  "Helm",
+  "Docker",
+  "Jenkins",
+  "GitHub Actions",
+  "Argo CD",
+  "Terraform",
+  "HashiCorp Vault",
+  "Prometheus",
+  "Grafana",
+  "Dynatrace",
+  "SonarQube",
+  "Trivy",
+  "AWS",
+  "GCP",
+  "Cloud Armor",
+  "Tailscale",
+  "Cloudflare",
+];
+
 export const experience = [
   {
     company: "WizCommerce",

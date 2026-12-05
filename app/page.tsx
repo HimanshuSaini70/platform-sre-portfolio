@@ -1,15 +1,20 @@
 import type { CSSProperties } from "react";
 import { BackToTop } from "@/components/back-to-top";
 import { CountUp } from "@/components/count-up";
+import { Pipeline } from "@/components/pipeline";
 import { Reveal } from "@/components/reveal";
 import { ScrollProgress } from "@/components/scroll-progress";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
+import { StatusStrip } from "@/components/status-strip";
+import { Terminal } from "@/components/terminal";
+import { ToolMarquee } from "@/components/tool-marquee";
 import { getToolIcon } from "@/lib/tool-icons";
 import {
   caseStudies,
   credentials,
   experience,
+  marqueeTools,
   metrics,
   ownership,
   profile,
@@ -64,11 +69,7 @@ export default function Home() {
             <p className="max-w-xl text-lg font-light leading-relaxed text-[var(--bone-dim)] md:text-xl">
               {profile.name}. {profile.role}. {profile.summary}
             </p>
-            <div className="flex flex-col gap-2 font-mono text-[0.72rem] uppercase tracking-[0.18em] text-[var(--mute)] md:text-right">
-              <span>3+ years · AWS · GCP · Kubernetes</span>
-              <span>Axis Bank · WizCommerce</span>
-              <span>SOC2 · GitOps · 99.9% uptime</span>
-            </div>
+            <Terminal />
           </div>
           <div className="mt-12 flex flex-wrap gap-4">
             <a
@@ -92,7 +93,7 @@ export default function Home() {
           </div>
         </section>
 
-        <div className="hairline" />
+        <StatusStrip />
 
         <section id="impact" className="mx-auto max-w-6xl px-6 py-20 md:px-8 md:py-24">
           <div className="mb-12 flex items-end justify-between gap-6">
@@ -141,22 +142,7 @@ export default function Home() {
               Platform engineering as a single thread: design, automate, secure, observe. The same
               person who writes the Helm chart answers the page.
             </p>
-            <div className="mt-14 grid gap-10 md:grid-cols-2 lg:grid-cols-4">
-              {ownership.map((item, i) => {
-                const accent = ownershipAccents[i % ownershipAccents.length];
-                return (
-                  <Reveal key={item.step} delay={i * 90}>
-                    <article>
-                      <p className="font-mono text-[0.7rem]" style={{ color: accent }}>
-                        {item.step}
-                      </p>
-                      <h3 className="display mt-3 text-2xl text-[var(--bone)]">{item.title}</h3>
-                      <p className="mt-3 text-sm leading-relaxed text-[var(--mute)]">{item.copy}</p>
-                    </article>
-                  </Reveal>
-                );
-              })}
-            </div>
+            <Pipeline stages={ownership} accents={ownershipAccents} />
           </div>
         </section>
 
@@ -222,6 +208,9 @@ export default function Home() {
             <h2 className="display mt-3 text-4xl text-[var(--bone)] md:text-5xl">
               The stack behind the outcomes
             </h2>
+            <div className="mt-10">
+              <ToolMarquee items={marqueeTools} />
+            </div>
             <div className="mt-12 grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
               {stack.map((group, i) => (
                 <Reveal key={group.group} delay={(i % 3) * 90} className="h-full">
