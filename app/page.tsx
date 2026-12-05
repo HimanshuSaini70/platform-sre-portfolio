@@ -1,4 +1,8 @@
 import type { CSSProperties } from "react";
+import { BackToTop } from "@/components/back-to-top";
+import { CountUp } from "@/components/count-up";
+import { Reveal } from "@/components/reveal";
+import { ScrollProgress } from "@/components/scroll-progress";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
 import { getToolIcon } from "@/lib/tool-icons";
@@ -41,7 +45,11 @@ function ToolChip({ label }: { label: string }) {
 export default function Home() {
   return (
     <>
+      <ScrollProgress />
       <SiteHeader />
+      <a href="#top" className="skip-link">
+        Skip to content
+      </a>
       <main id="top" className="flex-1">
         <section className="mx-auto max-w-6xl px-6 pb-20 pt-16 md:px-8 md:pb-28 md:pt-24">
           <p className="mb-6 font-mono text-[0.7rem] uppercase tracking-[0.32em] text-[var(--gold)]">
@@ -104,16 +112,18 @@ export default function Home() {
             {metrics.map((m, i) => {
               const accent = metricAccents[i % metricAccents.length];
               return (
-                <article key={m.label} className="panel panel-glow p-6" style={glow(accent)}>
-                  <p className="display metric-num text-4xl md:text-5xl" style={{ color: accent }}>
-                    {m.value}
-                    <span className="ml-1 text-lg italic text-[var(--mute)]">{m.unit}</span>
-                  </p>
-                  <p className="mt-4 text-sm uppercase tracking-[0.16em] text-[var(--bone)]">
-                    {m.label}
-                  </p>
-                  <p className="mt-3 text-sm leading-relaxed text-[var(--mute)]">{m.detail}</p>
-                </article>
+                <Reveal key={m.label} delay={i * 90} className="h-full">
+                  <article className="panel panel-glow h-full p-6" style={glow(accent)}>
+                    <p className="display metric-num text-4xl md:text-5xl" style={{ color: accent }}>
+                      <CountUp value={m.value} />
+                      <span className="ml-1 text-lg italic text-[var(--mute)]">{m.unit}</span>
+                    </p>
+                    <p className="mt-4 text-sm uppercase tracking-[0.16em] text-[var(--bone)]">
+                      {m.label}
+                    </p>
+                    <p className="mt-3 text-sm leading-relaxed text-[var(--mute)]">{m.detail}</p>
+                  </article>
+                </Reveal>
               );
             })}
           </div>
@@ -135,13 +145,15 @@ export default function Home() {
               {ownership.map((item, i) => {
                 const accent = ownershipAccents[i % ownershipAccents.length];
                 return (
-                  <article key={item.step}>
-                    <p className="font-mono text-[0.7rem]" style={{ color: accent }}>
-                      {item.step}
-                    </p>
-                    <h3 className="display mt-3 text-2xl text-[var(--bone)]">{item.title}</h3>
-                    <p className="mt-3 text-sm leading-relaxed text-[var(--mute)]">{item.copy}</p>
-                  </article>
+                  <Reveal key={item.step} delay={i * 90}>
+                    <article>
+                      <p className="font-mono text-[0.7rem]" style={{ color: accent }}>
+                        {item.step}
+                      </p>
+                      <h3 className="display mt-3 text-2xl text-[var(--bone)]">{item.title}</h3>
+                      <p className="mt-3 text-sm leading-relaxed text-[var(--mute)]">{item.copy}</p>
+                    </article>
+                  </Reveal>
                 );
               })}
             </div>
@@ -159,7 +171,8 @@ export default function Home() {
             {caseStudies.map((study, index) => {
               const accent = studyAccents[index % studyAccents.length];
               return (
-                <article key={study.id} id={study.id} className="grid gap-10 lg:grid-cols-[0.9fr_1.1fr]">
+                <Reveal key={study.id}>
+                <article id={study.id} className="grid gap-10 lg:grid-cols-[0.9fr_1.1fr]">
                   <div>
                     <p
                       className="font-mono text-[0.68rem] uppercase tracking-[0.24em]"
@@ -195,6 +208,7 @@ export default function Home() {
                     </div>
                   </div>
                 </article>
+                </Reveal>
               );
             })}
           </div>
@@ -209,8 +223,9 @@ export default function Home() {
               The stack behind the outcomes
             </h2>
             <div className="mt-12 grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
-              {stack.map((group) => (
-                <article key={group.group} className="panel panel-glow p-6">
+              {stack.map((group, i) => (
+                <Reveal key={group.group} delay={(i % 3) * 90} className="h-full">
+                <article className="panel panel-glow h-full p-6">
                   <h3 className="font-mono text-[0.68rem] uppercase tracking-[0.22em] text-[var(--blue-2)]">
                     {group.group}
                   </h3>
@@ -237,6 +252,7 @@ export default function Home() {
                     })}
                   </ul>
                 </article>
+                </Reveal>
               ))}
             </div>
           </div>
@@ -258,8 +274,9 @@ export default function Home() {
             </p>
           </div>
           <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-            {services.map((s) => (
-              <article key={s.title} className="panel panel-glow flex flex-col p-6" style={glow(s.accent)}>
+            {services.map((s, i) => (
+              <Reveal key={s.title} delay={(i % 3) * 90} className="h-full">
+              <article className="panel panel-glow flex h-full flex-col p-6" style={glow(s.accent)}>
                 <span
                   className="dot mb-4"
                   style={{ background: s.accent, boxShadow: `0 0 14px ${s.accent}` }}
@@ -277,6 +294,7 @@ export default function Home() {
                   ))}
                 </ul>
               </article>
+              </Reveal>
             ))}
           </div>
           <div className="mt-10 flex flex-wrap items-center gap-4 border-t border-[var(--line)] pt-8">
@@ -295,6 +313,7 @@ export default function Home() {
         <section className="border-t border-[var(--line)] bg-[var(--ink-2)]/40">
           <div className="mx-auto max-w-6xl px-6 py-20 md:px-8 md:py-24">
             <div className="grid gap-16 lg:grid-cols-2">
+              <Reveal>
               <div>
                 <p className="font-mono text-[0.68rem] uppercase tracking-[0.3em] text-[var(--amber)]">
                   06 — Path
@@ -320,6 +339,8 @@ export default function Home() {
                   })}
                 </ol>
               </div>
+              </Reveal>
+              <Reveal delay={120}>
               <div>
                 <p className="font-mono text-[0.68rem] uppercase tracking-[0.3em] text-[var(--violet)]">
                   07 — Proof
@@ -336,12 +357,14 @@ export default function Home() {
                   ))}
                 </ul>
               </div>
+              </Reveal>
             </div>
           </div>
         </section>
 
         <section id="contact" className="border-t border-[var(--line)]">
           <div className="mx-auto max-w-6xl px-6 py-20 md:px-8 md:py-28">
+            <Reveal>
             <p className="font-mono text-[0.68rem] uppercase tracking-[0.3em] text-[var(--gold)]">
               08 — Contact
             </p>
@@ -350,6 +373,7 @@ export default function Home() {
               <span className="grad-text italic">collection of heroes</span>, let&apos;s make it a
               system.
             </h2>
+            </Reveal>
             <div className="mt-12 flex flex-wrap gap-x-10 gap-y-4 text-sm">
               <a className="text-[var(--gold)] hover:text-[var(--gold-2)]" href={`mailto:${profile.email}`}>
                 {profile.email}
@@ -385,6 +409,7 @@ export default function Home() {
         </section>
       </main>
       <SiteFooter />
+      <BackToTop />
     </>
   );
 }
