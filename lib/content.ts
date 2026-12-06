@@ -114,6 +114,7 @@ export const caseStudies = [
       "Multi-node Kubernetes on metal with Calico CNI, Tailscale encryption, and Cloudflare Tunnel. Prometheus/Grafana with public dashboards. Install scripts written to survive restarts.",
     ],
     stack: ["Kubernetes", "Calico", "Tailscale", "Cloudflare", "Prometheus", "Grafana"],
+    repo: "https://github.com/HimanshuSaini70/kubernetes-baremetal-cloudflare-tunnel",
   },
   {
     id: "mern-aws",

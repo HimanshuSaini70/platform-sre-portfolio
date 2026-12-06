@@ -63,3 +63,25 @@ résumé download.
   (`lib/tool-icons.tsx`, which covers GitOps, Cloud Armor, IAM, SOC2, OWASP and more). Tool chips are tinted with each brand's colour.
 - **Texture:** dot-grid backgrounds plus blurred colour glows in the hero and contact sections, and a
   scrolling brand-tool band under the hero (pauses on hover, static with reduced motion).
+
+## v3: Interactive and AI features (zero running cost)
+
+Patterns borrowed from well-known developer portfolios: a command palette, an
+interactive terminal, and an "ask me" assistant.
+
+- **Assistant** (`components/ai-assistant.tsx`, `lib/assistant.ts`): a floating
+  chat grounded only in `lib/content.ts`. It is fully client-side, with no API keys and no
+  server. If Chrome's built-in on-device Gemini Nano (`LanguageModel`) is already
+  available, it is used (`lib/on-device-ai.ts`). Otherwise a keyword or intent
+  engine answers, with streamed typing and follow-up chips.
+- **Command palette** (`components/command-palette.tsx`): opens with ⌘K / Ctrl K or the header
+  Search button. It jumps to sections, toggles the theme, copies the email, downloads the résumé, and
+  sends anything that doesn't match to the assistant.
+- **Terminal** (`components/terminal.tsx`) in the `#ai` section, with commands like
+  `help`, `whoami`, `kubectl get pods`, `ask <q>` and `sudo hire-me`. It supports Tab completion and
+  ↑/↓ history.
+- **AI in operations** section, grounded in the MCP / read-only LLM work at WizCommerce.
+
+The site is still fully static (`○` routes only), so Netlify serves it without functions.
+
+Rollback: tag `v2-pre-ai` marks the last deploy before these features.
