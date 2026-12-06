@@ -5,7 +5,10 @@ import {
   LuActivity,
   LuArrowUpRight,
   LuBoxes,
+  LuBot,
   LuBriefcase,
+  LuKeyRound,
+  LuMessageSquareText,
   LuCircleCheck,
   LuCloud,
   LuDownload,
@@ -33,7 +36,10 @@ import {
   LuWorkflow,
 } from "react-icons/lu";
 import { SiGooglecloud } from "react-icons/si";
-import { BackToTop } from "@/components/back-to-top";
+import { AiAssistant } from "@/components/ai-assistant";
+import { AskButton } from "@/components/ask-button";
+import { CommandPalette } from "@/components/command-palette";
+import { Terminal } from "@/components/terminal";
 import { CopyEmail } from "@/components/copy-email";
 import { IncidentChart } from "@/components/incident-chart";
 import { SiteFooter } from "@/components/site-footer";
@@ -190,6 +196,9 @@ export default function Home() {
                     Résumé (PDF)
                   </a>
                 </div>
+                <p className="mt-6 hidden items-center gap-2 text-sm text-slate sm:flex">
+                  Tip: press <kbd>⌘K</kbd> or <kbd>Ctrl K</kbd> to search, jump anywhere, or ask a question.
+                </p>
               </div>
 
               <aside className="rounded-3xl border border-rule bg-card/80 p-6 backdrop-blur" aria-label="At a glance">
@@ -255,6 +264,49 @@ export default function Home() {
               );
             })}
           </ul>
+        </section>
+
+        {/* ---------------- AI in operations + terminal ---------------- */}
+        <section id="ai" className="relative isolate overflow-hidden bg-contrast text-white">
+          <div className="glow -z-10 h-[460px] w-[460px] bg-[#7c3aed]" style={{ left: "-10%", top: "-10%" }} />
+          <div className="glow -z-10 h-[420px] w-[420px] bg-[#0891b2]" style={{ right: "-8%", bottom: "-15%" }} />
+          <div className="dot-grid absolute inset-0 -z-10 opacity-40 [--dots:rgba(255,255,255,0.07)]" />
+          <div className="mx-auto grid max-w-6xl gap-14 px-5 py-16 md:px-8 md:py-24 lg:grid-cols-[1fr_1.1fr] lg:items-center">
+            <div>
+              <span className="ai-fab inline-flex h-14 w-14 items-center justify-center rounded-2xl text-white" aria-hidden="true">
+                <LuBot className="h-7 w-7" />
+              </span>
+              <h2 className="display mt-6 text-[2.6rem] sm:text-6xl">
+                AI in my{" "}
+                <span className="bg-gradient-to-r from-[#34d399] via-[#22d3ee] to-[#a78bfa] bg-clip-text text-transparent">operations</span>
+              </h2>
+              <p className="mt-5 max-w-lg text-lg leading-relaxed text-white/70">
+                AI makes diagnosis faster. Guardrails keep it from becoming the next incident. I treat an LLM like any
+                other workload: least privilege, audited access, and no new blast radius.
+              </p>
+              <ul className="mt-8 space-y-5">
+                {[
+                  { icon: LuBot, color: "#a78bfa", title: "MCP-powered troubleshooting", copy: "At WizCommerce, LLM assistants read cluster and monitoring state through MCP servers, so on-call gets answers in seconds instead of hunting dashboards." },
+                  { icon: LuKeyRound, color: "#34d399", title: "Read-only by design", copy: "Agents run on scoped, read-only credentials. They can explain the outage, but they can't cause one." },
+                  { icon: LuMessageSquareText, color: "#22d3ee", title: "Try it on this page", copy: "The assistant and terminal here run entirely in your browser, with no paid API and no data sent anywhere. On Chrome with built-in AI, the assistant uses the on-device Gemini Nano model." },
+                ].map((p) => (
+                  <li key={p.title} className="flex gap-4">
+                    <span className="tile h-11 w-11" style={tone(p.color)} aria-hidden="true">
+                      <p.icon className="h-5 w-5" />
+                    </span>
+                    <div>
+                      <h3 className="heading text-lg">{p.title}</h3>
+                      <p className="mt-1 leading-relaxed text-white/65">{p.copy}</p>
+                    </div>
+                  </li>
+                ))}
+              </ul>
+              <div className="mt-9">
+                <AskButton />
+              </div>
+            </div>
+            <Terminal />
+          </div>
         </section>
 
         {/* ---------------- Process ---------------- */}
@@ -350,6 +402,19 @@ export default function Home() {
                           <Tool key={tag} label={tag} />
                         ))}
                       </div>
+                      {"repo" in study && study.repo && (
+                        <a
+                          href={study.repo}
+                          target="_blank"
+                          rel="noreferrer"
+                          className="mt-5 inline-flex items-center gap-2 text-[0.95rem] font-medium transition hover:underline"
+                          style={{ color: a.color }}
+                        >
+                          <LuGithub aria-hidden className="h-4 w-4" />
+                          View the code on GitHub
+                          <LuArrowUpRight aria-hidden className="h-4 w-4" />
+                        </a>
+                      )}
                     </div>
                   </div>
                 </article>
@@ -526,7 +591,8 @@ export default function Home() {
         </section>
       </main>
       <SiteFooter />
-      <BackToTop />
+      <AiAssistant />
+      <CommandPalette />
     </>
   );
 }

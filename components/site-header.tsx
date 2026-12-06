@@ -3,14 +3,16 @@
 import { useEffect, useState } from "react";
 import { profile } from "@/lib/content";
 import { ThemeToggle } from "@/components/theme-toggle";
+import { openCommandPalette } from "@/components/command-palette";
+import { LuSearch } from "react-icons/lu";
 
 const links = [
   { href: "#work", label: "Work" },
+  { href: "#ai", label: "AI" },
   { href: "#craft", label: "Process" },
   { href: "#stack", label: "Stack" },
   { href: "#services", label: "Services" },
-  { href: "#about", label: "About" },
-  { href: "#contact", label: "Contact" },
+    { href: "#contact", label: "Contact" },
 ];
 
 export function SiteHeader() {
@@ -76,13 +78,28 @@ export function SiteHeader() {
               {link.label}
             </a>
           ))}
-          <a href={profile.resume} download className="btn btn-ghost !px-4 !py-2 text-sm">
-            Résumé
-          </a>
+          <button
+            type="button"
+            onClick={openCommandPalette}
+            className="flex items-center gap-2 rounded-full border border-rule py-1.5 pl-3 pr-1.5 text-sm text-slate transition hover:border-ink hover:text-ink"
+            aria-label="Open command palette"
+          >
+            <LuSearch aria-hidden className="h-4 w-4" />
+            Search
+            <kbd>⌘K</kbd>
+          </button>
           <ThemeToggle />
         </nav>
 
         <div className="flex items-center gap-2 lg:hidden">
+        <button
+          type="button"
+          onClick={openCommandPalette}
+          aria-label="Open command palette"
+          className="flex h-10 w-10 items-center justify-center rounded-full border border-rule text-ink transition hover:border-ink"
+        >
+          <LuSearch className="h-[18px] w-[18px]" />
+        </button>
         <ThemeToggle />
         <button
           type="button"
