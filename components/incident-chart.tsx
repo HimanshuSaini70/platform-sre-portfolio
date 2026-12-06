@@ -53,9 +53,16 @@ const pct = (x: number) => `${(x / W) * 100}%`;
 
 export function IncidentChart() {
   return (
-    <figure className="rounded-3xl border border-rule bg-card p-5 shadow-[0_1px_0_rgba(14,26,36,0.04)] sm:p-8">
+    <figure className="relative overflow-hidden rounded-3xl border border-rule bg-card p-5 shadow-[0_30px_60px_-40px_rgba(37,99,235,0.45)] sm:p-8">
       <figcaption className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1">
-        <span className="heading text-lg text-ink sm:text-xl">A night on call, as a latency graph</span>
+        <span className="heading flex items-center gap-3 text-lg text-ink sm:text-xl">
+          <span className="flex gap-1.5" aria-hidden="true">
+            <span className="h-2.5 w-2.5 rounded-full bg-[#ff5f57]" />
+            <span className="h-2.5 w-2.5 rounded-full bg-[#febc2e]" />
+            <span className="h-2.5 w-2.5 rounded-full bg-[#28c840]" />
+          </span>
+          A night on call, as a latency graph
+        </span>
         <span className="text-sm text-slate">p99 latency of a core API (illustrative)</span>
       </figcaption>
 
@@ -91,12 +98,12 @@ export function IncidentChart() {
         >
           <defs>
             <linearGradient id="trace" x1="0" x2="1" y1="0" y2="0">
-              <stop offset="0" stopColor="#52616d" />
-              <stop offset={INCIDENT_START / W - 0.01} stopColor="#52616d" />
-              <stop offset={INCIDENT_START / W} stopColor="#d9480f" />
-              <stop offset={(RESOLVED + 30) / W} stopColor="#d9480f" />
-              <stop offset={(RESOLVED + 44) / W} stopColor="#0a7a52" />
-              <stop offset="1" stopColor="#0a7a52" />
+              <stop offset="0" style={{ stopColor: "var(--slate)" }} />
+              <stop offset={INCIDENT_START / W - 0.01} style={{ stopColor: "var(--slate)" }} />
+              <stop offset={INCIDENT_START / W} style={{ stopColor: "var(--incident)" }} />
+              <stop offset={(RESOLVED + 30) / W} style={{ stopColor: "var(--incident)" }} />
+              <stop offset={(RESOLVED + 44) / W} style={{ stopColor: "var(--ok)" }} />
+              <stop offset="1" style={{ stopColor: "var(--ok)" }} />
             </linearGradient>
           </defs>
           <path

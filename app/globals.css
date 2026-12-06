@@ -7,17 +7,54 @@
 */
 
 :root {
-  --paper: #f4f6f7;
-  --paper-2: #e9edef;
+  --paper: #f5f7fb;
+  --paper-2: #eaeff7;
   --card: #ffffff;
-  --ink: #0e1a24;
-  --ink-2: #16263a;
-  --slate: #52616d;
-  --rule: #d5dce1;
-  --ok: #0a7a52;
-  --ok-soft: #d7efe5;
-  --incident: #d9480f;
+  --ink: #0b1324;
+  --ink-2: #16213a;
+  --slate: #51607a;
+  --rule: #dbe2ec;
+  --ok: #059669;
+  --ok-soft: #d1fae5;
+  --incident: #ea580c;
+  --contrast: #0b1324;
+  --contrast-2: #16213a;
+  --dots: rgba(11, 19, 36, 0.07);
+
+  --blue: #2563eb;
+  --violet: #7c3aed;
+  --cyan: #0891b2;
+  --orange: #ea580c;
+  --pink: #db2777;
+  --green: #059669;
+  color-scheme: light;
 }
+
+.dark {
+  --paper: #080d1a;
+  --paper-2: #0c1324;
+  --card: #0f182c;
+  --ink: #e7edf7;
+  --ink-2: #1a2742;
+  --slate: #93a3bb;
+  --rule: #1f2b44;
+  --ok: #34d399;
+  --ok-soft: rgba(52, 211, 153, 0.13);
+  --incident: #fb923c;
+  --contrast: #0b1426;
+  --contrast-2: #14203a;
+  --dots: rgba(148, 163, 184, 0.09);
+
+  --blue: #60a5fa;
+  --violet: #a78bfa;
+  --cyan: #22d3ee;
+  --orange: #fb923c;
+  --pink: #f472b6;
+  --green: #34d399;
+  color-scheme: dark;
+}
+
+@custom-variant dark (&:where(.dark, .dark *));
 
 @theme inline {
   --color-paper: var(--paper);
@@ -30,6 +67,13 @@
   --color-ok: var(--ok);
   --color-ok-soft: var(--ok-soft);
   --color-incident: var(--incident);
+  --color-contrast: var(--contrast);
+  --color-contrast-2: var(--contrast-2);
+  --color-blue: var(--blue);
+  --color-violet: var(--violet);
+  --color-cyan: var(--cyan);
+  --color-orange: var(--orange);
+  --color-pink: var(--pink);
   --font-sans: var(--font-sans);
   --font-mono: var(--font-mono);
 }
@@ -41,6 +85,7 @@ html {
 
 body {
   background: var(--paper);
+  transition: background-color 0.25s ease, color 0.25s ease;
   color: var(--ink);
   font-family: var(--font-sans), ui-sans-serif, system-ui, sans-serif;
   font-optical-sizing: auto;
@@ -222,5 +267,100 @@ h3 {
   }
   .live-dot {
     animation: none;
+  }
+}
+
+/* ---------- Colour + texture ---------- */
+
+.dot-grid {
+  background-image: radial-gradient(var(--dots) 1px, transparent 1px);
+  background-size: 22px 22px;
+}
+
+.glow {
+  position: absolute;
+  border-radius: 999px;
+  filter: blur(90px);
+  opacity: 0.35;
+  pointer-events: none;
+}
+
+.dark .glow {
+  opacity: 0.28;
+}
+
+.grad-text {
+  background: linear-gradient(95deg, var(--green), var(--cyan) 45%, var(--blue) 75%, var(--violet));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.tile {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  border-radius: 14px;
+  background: color-mix(in srgb, var(--tile) 14%, transparent);
+  color: var(--tile);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--tile) 22%, transparent);
+}
+
+.accent-card {
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.2s ease-out, border-color 0.2s ease-out, box-shadow 0.2s ease-out;
+}
+
+.accent-card::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 3px;
+  background: var(--tile);
+}
+
+.accent-card:hover {
+  transform: translateY(-3px);
+  border-color: color-mix(in srgb, var(--tile) 45%, var(--rule));
+  box-shadow: 0 18px 40px -24px color-mix(in srgb, var(--tile) 60%, transparent);
+}
+
+.chip {
+  background: color-mix(in srgb, var(--chip, var(--slate)) 9%, var(--card));
+  border-color: color-mix(in srgb, var(--chip, var(--slate)) 28%, var(--rule));
+}
+
+.marquee {
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+}
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee 50s linear infinite;
+}
+
+.marquee:hover .marquee-track {
+  animation-play-state: paused;
+}
+
+@keyframes marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track {
+    animation: none;
+    flex-wrap: wrap;
+    width: auto;
+  }
+  .accent-card:hover {
+    transform: none;
   }
 }

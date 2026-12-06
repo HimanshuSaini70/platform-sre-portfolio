@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { profile } from "@/lib/content";
+import { ThemeToggle } from "@/components/theme-toggle";
 
 const links = [
   { href: "#work", label: "Work" },
@@ -58,7 +59,7 @@ export function SiteHeader() {
     >
       <div className="mx-auto flex max-w-6xl items-center justify-between px-5 py-4 md:px-8">
         <a href="#top" className="group flex items-center gap-2.5" aria-label="Himanshu Saini, back to top">
-          <span className="flex h-8 w-8 items-center justify-center rounded-full bg-ink text-[0.8rem] font-bold text-paper transition-colors group-hover:bg-ok">
+          <span className="flex h-8 w-8 items-center justify-center rounded-full bg-gradient-to-br from-[var(--green)] via-[var(--cyan)] to-[var(--blue)] text-[0.8rem] font-bold text-white shadow-md transition-transform group-hover:scale-105">
             HS
           </span>
           <span className="heading text-[1.05rem] text-ink">{profile.name}</span>
@@ -78,8 +79,11 @@ export function SiteHeader() {
           <a href={profile.resume} download className="btn btn-ghost !px-4 !py-2 text-sm">
             Résumé
           </a>
+          <ThemeToggle />
         </nav>
 
+        <div className="flex items-center gap-2 lg:hidden">
+        <ThemeToggle />
         <button
           type="button"
           className="flex h-10 w-10 items-center justify-center rounded-full border border-rule text-ink transition hover:border-ink lg:hidden"
@@ -102,6 +106,7 @@ export function SiteHeader() {
             )}
           </svg>
         </button>
+        </div>
       </div>
 
       {open && (

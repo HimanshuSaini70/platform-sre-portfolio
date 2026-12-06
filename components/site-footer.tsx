@@ -2,7 +2,7 @@ import { profile } from "@/lib/content";
 
 export function SiteFooter() {
   return (
-    <footer className="bg-ink text-white/60">
+    <footer className="bg-contrast text-white/60">
       <div className="mx-auto flex max-w-6xl flex-col gap-4 border-t border-white/10 px-5 py-8 text-sm md:flex-row md:items-center md:justify-between md:px-8">
         <p>© {new Date().getFullYear()} {profile.name}. Quiet production is the product.</p>
         <ul className="flex flex-wrap gap-x-6 gap-y-2">

@@ -1,10 +1,23 @@
 import type { IconType } from "react-icons";
 import { FaAws } from "react-icons/fa6";
 import {
+  LuBadgeCheck,
+  LuBoxes,
+  LuFileBadge,
+  LuGauge,
+  LuGitPullRequest,
+  LuKeyRound,
+  LuLock,
+  LuNetwork,
+  LuShield,
+  LuShieldAlert,
+} from "react-icons/lu";
+import {
   SiArgo,
   SiCloudflare,
   SiDocker,
   SiDynatrace,
+  SiGit,
   SiGithubactions,
   SiGooglecloud,
   SiGrafana,
@@ -48,7 +61,20 @@ const registry: Record<string, ToolIcon> = {
   cloudflare: { Icon: SiCloudflare, color: "#F38020" },
   tailscale: { Icon: SiTailscale, color: "#8AD5EE" },
   dynatrace: { Icon: SiDynatrace, color: "#1496FF" },
-  hashicorp: { Icon: SiHashicorp, color: "#000000" },
+  hashicorp: { Icon: SiHashicorp, color: "#7B42BC" },
+  gitops: { Icon: SiGit, color: "#F05032" },
+  "route 53": { Icon: FaAws, color: "#FF9900" },
+  "cloud armor": { Icon: LuShield, color: "#4285F4" },
+  "cert manager": { Icon: LuFileBadge, color: "#0EA5E9" },
+  acm: { Icon: LuFileBadge, color: "#FF9900" },
+  microservices: { Icon: LuBoxes, color: "#06B6D4" },
+  cab: { Icon: LuGitPullRequest, color: "#8B5CF6" },
+  apm: { Icon: LuGauge, color: "#10B981" },
+  calico: { Icon: LuNetwork, color: "#F59E0B" },
+  sso: { Icon: LuKeyRound, color: "#EC4899" },
+  soc2: { Icon: LuBadgeCheck, color: "#10B981" },
+  owasp: { Icon: LuShieldAlert, color: "#EF4444" },
+  iam: { Icon: LuLock, color: "#6366F1" },
 };
 
 /** Loosely matches a stack-tag label ("EKS", "Argo CD", "GCP Monitoring") to a brand icon. */

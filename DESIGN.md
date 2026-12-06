@@ -50,3 +50,16 @@ non-interactive motion on the page, and `prefers-reduced-motion` turns it off.
 Section anchors `#impact #craft #work #stack #services #about #contact`, all
 content in `lib/content.ts`, SEO metadata, JSON-LD, skip link, visible focus,
 résumé download.
+
+## v2 — Dark mode + colour pass
+
+- **Themes:** `:root` (light) and `.dark` token sets in `globals.css`. An inline
+  script in `layout.tsx` applies the saved choice (or OS preference) before paint,
+  so there is no flash. `components/theme-toggle.tsx` flips the `dark` class on `<html>` and saves it to `localStorage`.
+- **Accent palette:** blue, violet, cyan, orange, pink, green (brighter variants in
+  dark). Every section and card gets one accent through the `--tile` CSS variable,
+  which drives the `.tile` icon squares, the `.accent-card` top bar, and its hover glow.
+- **Icons:** Lucide (`react-icons/lu`) for concepts, brand Simple Icons for tools
+  (`lib/tool-icons.tsx`, which covers GitOps, Cloud Armor, IAM, SOC2, OWASP and more). Tool chips are tinted with each brand's colour.
+- **Texture:** dot-grid backgrounds plus blurred colour glows in the hero and contact sections, and a
+  scrolling brand-tool band under the hero (pauses on hover, static with reduced motion).
