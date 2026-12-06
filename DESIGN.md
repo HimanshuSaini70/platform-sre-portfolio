@@ -1,58 +1,52 @@
-# Design System — "Observability Console"
+# Design System — "Quiet production"
 
-The site is designed as what its owner operates: a mission-control console.
-Anchored in the `web-design-engineer` skill's recipe library — a Bloomberg
-Terminal × Linear hybrid.
+Redesigned following Anthropic's open-source `frontend-design` skill
+(github.com/anthropics/skills). The previous "observability console" pass hit
+most of the skill's list of generated-page tells (near-black ground with one
+accent, tracked all-caps mono eyebrows, `01 — Label` numbering, middle-dot meta
+strings, a single italic accent phrase, fade-up on every section). This pass
+removes them and spends the boldness in one place.
 
-## Design Read
+## Brief
 
-- **Audience:** SRE / DevOps / cloud engineers and hiring managers
-- **Mode:** Redesign · Overhaul (new visual language; anchors, nav, content,
-  SEO, and accessibility contracts preserved)
-- **Dials:** visual-variance 8 · motion-intensity 6 · information-density 7 ·
-  asset-dependence 3 · brand-fidelity 8
+- **Subject:** a DevOps / SRE engineer whose job is making production boring.
+- **Audience:** hiring managers and teams looking for a platform consultant.
+- **Primary job:** make him easy to contact or hire.
 
 ## Tokens (`app/globals.css`)
 
-| Role | Value | Usage |
+| Name | Hex | Role |
 |---|---|---|
-| Ground | `#0a0908` warm near-black | body, only gold+teal ambient washes |
-| Signature accent | `--gold #c9a56a` / `--gold-2 #e0c48a` | < 5% of pixels: kickers, key data, CTAs, focus |
-| Status: operational | `--teal #2dd4bf` | status strip, pipeline "done", current role |
-| Status: degraded | `--amber #fbbf24` | uptime bars |
-| Status: alert | `--coral #fb7185` | terminal chrome dot only |
-| Hairline | `--line rgba(233,226,214,0.09)` | every border; neutral, never gold-tinted |
-| Text | `--bone` / `--bone-dim` / `--mute` | primary / secondary / labels |
+| Paper | `#f4f6f7` | page ground (cool, not cream) |
+| Card | `#ffffff` | raised surfaces |
+| Ink | `#0e1a24` | text, primary buttons, contact block |
+| Slate | `#52616d` | secondary text (AA on paper) |
+| Rule | `#d5dce1` | borders and dividers |
+| OK green | `#0a7a52` | "operational": stats, live dots, focus ring, hover |
+| Incident | `#d9480f` | only where something went wrong (the chart spike) |
 
-**Palette discipline:** one signature accent plus *semantic* status colors.
-Violet/blue/coral section-rainbow retired.
+## Type
 
-## Typography
+- **Bricolage Grotesque** (variable `opsz` + `wdth`) for everything. Display is
+  700 weight, `wdth 90`, tight tracking. The headline does the work.
+- **JetBrains Mono** only for real machine data: chart timestamps and the SLO line.
+- Sentence case throughout. No all-caps labels and no eyebrows.
 
-- Display (h1/h2, metrics): Cormorant Garamond — brand continuity
-- Labels, kickers, data, chips: JetBrains Mono, uppercase, wide tracking
-- Body: Outfit
-- Numbers: `metric-num` / `tabular` lining + tabular numerals
+## Layout
 
-## Components
+- Left-aligned, max width 6xl. Each section has a big heading on the left and a short intro on the right.
+- Numbers are used only where the content is a real sequence (the four-step process, the experience timeline).
+- Rhythm alternates paper, paper-2, and card bands. Contact is the only dark (ink) block.
 
-- **Elevation:** no colored glows. Hover = hairline brightens to
-  `rgba(201,165,106,0.4)` + 2px lift, 150ms ease-out.
-- **Radius:** ≤ 2px everywhere (terminals don't round).
-- **Motion:** 150ms ease-out hovers; 500–700ms `ease-out` reveals;
-  blink/pulse for live state. All honor `prefers-reduced-motion`.
+## Signature moment
 
-## Signature Moves
+The hero's **incident chart**: a p99 latency trace for one night on call. It is
+noisy, spikes at 02:14, gets rolled back at 02:31, then stays quiet. It draws in
+once on load (clip reveal) with timed annotations. That is the only
+non-interactive motion on the page, and `prefers-reduced-motion` turns it off.
 
-1. Typed terminal hero (`whoami`, `kubectl get platform -A`)
-2. Status-page uptime strip under the hero
-3. Scrollytelling CI/CD pipeline — running stage glows gold, passed stages
-   turn teal with a check (CI state language)
-4. Infinite tool marquee, edge-faded, pause on hover
-5. Numbered mono kickers (`01 — Impact`) as the section language
+## Contracts kept
 
-## Protected Contracts
-
-Section anchors (`#impact` … `#contact`), nav labels, all content data in
-`lib/content.ts`, SEO metadata files, JSON-LD, focus/skip-link a11y,
-HS monogram identity.
+Section anchors `#impact #craft #work #stack #services #about #contact`, all
+content in `lib/content.ts`, SEO metadata, JSON-LD, skip link, visible focus,
+résumé download.

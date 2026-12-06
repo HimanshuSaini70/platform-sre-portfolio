@@ -1,6 +1,6 @@
 # Himanshu Saini — Platform / SRE portfolio
 
-Classy editorial site for DevOps, SRE, and platform engineering work.
+Portfolio for DevOps, SRE, and platform engineering work. See DESIGN.md for the "Quiet production" design system.
 
 ```bash
 npm run dev

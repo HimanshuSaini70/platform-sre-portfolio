@@ -1,6 +1,6 @@
 export const profile = {
   name: "Himanshu Saini",
-  role: "DevOps · SRE · Platform Engineer",
+  role: "DevOps, SRE and platform engineer",
   location: "India",
   phone: "+91 70005 33408",
   email: "manshu48@gmail.com",
@@ -64,7 +64,8 @@ export const ownership = [
 export const caseStudies = [
   {
     id: "axis",
-    kicker: "Axis Bank · 2023–2026",
+    org: "Axis Bank",
+    period: "2023–2026",
     title: "Reliability and cost as one ownership surface",
     lede: "India’s third-largest private bank. I treated 50+ production servers as a system: observe it, shrink it, secure it, and ship to it without theatre.",
     impact: [
@@ -82,7 +83,8 @@ export const caseStudies = [
   },
   {
     id: "wiz",
-    kicker: "WizCommerce · 2026–Present",
+    org: "WizCommerce",
+    period: "2026–present",
     title: "GitOps, identity, and SOC2 for a B2B SaaS platform",
     lede: "A commerce platform that needed production to feel boring: one identity plane, one promotion path, one place to see the truth.",
     impact: [
@@ -100,7 +102,8 @@ export const caseStudies = [
   },
   {
     id: "zero-trust",
-    kicker: "Lab · Jan 2025",
+    org: "Personal lab",
+    period: "Jan 2025",
     title: "Bare-metal Kubernetes with Zero Trust",
     lede: "No inbound ports. Encryption on the overlay. A cluster that assumes the network is hostile.",
     impact: [
@@ -114,7 +117,8 @@ export const caseStudies = [
   },
   {
     id: "mern-aws",
-    kicker: "Lab · Jan 2025",
+    org: "Personal lab",
+    period: "Jan 2025",
     title: "MERN on AWS, fully automated",
     lede: "Days of snowflake setup compressed into a repeatable two-hour path — and drift taken off the table.",
     impact: [
@@ -155,76 +159,51 @@ export const stack = [
   },
 ];
 
-export const marqueeTools = [
-  "Kubernetes",
-  "Helm",
-  "Docker",
-  "Jenkins",
-  "GitHub Actions",
-  "Argo CD",
-  "Terraform",
-  "HashiCorp Vault",
-  "Prometheus",
-  "Grafana",
-  "Dynatrace",
-  "SonarQube",
-  "Trivy",
-  "AWS",
-  "GCP",
-  "Cloud Armor",
-  "Tailscale",
-  "Cloudflare",
-];
-
 export const experience = [
   {
     company: "WizCommerce",
     role: "DevOps Engineer",
-    dates: "Apr 2026 — Present",
-    place: "Gurugram · B2B e-commerce SaaS",
+    dates: "Apr 2026 – present",
+    place: "Gurugram",
+    about: "B2B e-commerce SaaS",
   },
   {
     company: "Axis Bank",
     role: "DevOps Engineer",
-    dates: "Aug 2023 — Mar 2026",
-    place: "Mumbai · India’s 3rd largest private bank",
+    dates: "Aug 2023 – Mar 2026",
+    place: "Mumbai",
+    about: "India’s third-largest private bank",
   },
 ];
 
 export const services = [
   {
-    title: "Kubernetes & Cloud Platform Builds",
-    accent: "var(--blue)",
+    title: "Kubernetes and cloud platform builds",
     copy: "EKS or GKE stood up from zero — networking, ingress, autoscaling, Helm charts, and least-privilege IAM — handed over as a platform your team can actually run.",
     deliverables: ["Cluster architecture & IaC", "Helm charts + GitOps repo", "IAM & network policy"],
   },
   {
-    title: "CI/CD & GitOps Pipelines",
-    accent: "var(--teal)",
+    title: "CI/CD and GitOps pipelines",
     copy: "Jenkins, GitHub Actions, or Argo CD wired into a single promotion path, so every service ships the same way, every time — no snowflake pipelines.",
     deliverables: ["Pipeline design & templating", "Argo CD / GitOps migration", "CAB-aware release gates"],
   },
   {
-    title: "Cloud Cost & FinOps",
-    accent: "var(--gold)",
+    title: "Cloud cost and FinOps",
     copy: "Right-sizing, Reserved/Spot mix, and autoscaling policy tuned against real traffic — the same approach that recovered thousands a month without touching uptime.",
     deliverables: ["Spend audit & quick wins", "Reserved / Spot strategy", "Ongoing cost guardrails"],
   },
   {
-    title: "SRE & Observability",
-    accent: "var(--violet)",
+    title: "SRE and observability",
     copy: "Prometheus, Grafana, and APM wired to SLAs that mean something, plus the runbooks and dashboards so an incident is a checklist, not a fire drill.",
     deliverables: ["SLOs & alerting design", "Dashboards & APM setup", "Incident runbooks"],
   },
   {
-    title: "Security & Compliance",
-    accent: "var(--coral)",
+    title: "Security and compliance",
     copy: "SSO/SAML, least-privilege IAM, SonarQube and Trivy gates, and the evidence trail that makes SOC2 and banking audits a formality, not a scramble.",
     deliverables: ["SOC2 / audit readiness", "DevSecOps gates in CI", "Vault & secrets hygiene"],
   },
   {
-    title: "Fractional On-call & Reliability",
-    accent: "var(--amber)",
+    title: "Fractional on-call and reliability",
     copy: "Ongoing platform ownership for teams that need senior coverage without a full-time hire — pages, patches, and the occasional 2 a.m. incident, handled.",
     deliverables: ["Monthly reliability retainer", "On-call coverage", "Quarterly platform review"],
   },
@@ -233,5 +212,5 @@ export const services = [
 export const credentials = [
   "AWS Certified DevOps Engineer — Professional",
   "Google Professional Cloud Architect",
-  "B.Tech Computer Science, SRIT Jabalpur · CGPA 8.2/10",
+  "B.Tech Computer Science, SRIT Jabalpur (CGPA 8.2/10)",
 ];

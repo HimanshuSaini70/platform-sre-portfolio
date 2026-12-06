@@ -22,7 +22,7 @@ export function BackToTop() {
       type="button"
       onClick={toTop}
       aria-label="Back to top"
-      className={`fixed bottom-6 right-6 z-40 flex h-11 w-11 items-center justify-center rounded-full border border-[var(--line)] bg-[var(--ink)]/80 backdrop-blur transition-all duration-300 hover:border-[var(--gold)]/60 hover:text-[var(--gold)] ${
+      className={`fixed bottom-6 right-6 z-40 flex h-11 w-11 items-center justify-center rounded-full bg-ink text-paper shadow-lg shadow-ink/20 transition-all duration-300 hover:bg-ok ${
         visible ? "translate-y-0 opacity-100" : "pointer-events-none translate-y-3 opacity-0"
       }`}
     >
@@ -31,10 +31,10 @@ export function BackToTop() {
         viewBox="0 0 24 24"
         fill="none"
         stroke="currentColor"
-        strokeWidth="1.5"
+        strokeWidth="2"
         strokeLinecap="round"
         strokeLinejoin="round"
-        className="h-4 w-4 text-[var(--bone-dim)]"
+        className="h-4 w-4"
       >
         <path d="M12 19V5" />
         <path d="m5 12 7-7 7 7" />

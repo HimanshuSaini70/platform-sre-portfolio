@@ -1,9 +1,13 @@
 import { ImageResponse } from "next/og";
 import { profile } from "@/lib/content";
 
-export const alt = "Himanshu Saini — DevOps, SRE & Platform Engineer";
+export const alt = "Himanshu Saini, DevOps and SRE engineer: I keep production quiet.";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
+
+// Same latency-trace motif as the hero, simplified.
+const TRACE =
+  "M0 270 L40 262 L80 278 L120 258 L160 274 L200 252 L240 276 L280 260 L320 270 L360 256 L400 274 L430 268 L452 100 L470 50 L488 62 L506 100 L530 240 L560 286 L600 282 L700 288 L800 283 L900 287 L1000 282 L1100 286 L1200 284";
 
 export default function OpengraphImage() {
   return new ImageResponse(
@@ -15,81 +19,59 @@ export default function OpengraphImage() {
           display: "flex",
           flexDirection: "column",
           justifyContent: "space-between",
-          backgroundColor: "#0a0908",
-          backgroundImage:
-            "radial-gradient(ellipse 70% 45% at 6% -6%, rgba(201,165,106,0.18), transparent 55%), radial-gradient(ellipse 55% 40% at 100% 104%, rgba(45,212,191,0.12), transparent 52%)",
-          padding: "72px 80px",
-          border: "1px solid rgba(201,165,106,0.22)",
+          backgroundColor: "#f4f6f7",
+          padding: "64px 72px",
+          position: "relative",
         }}
       >
-        <div style={{ display: "flex", alignItems: "center", gap: 20 }}>
+        <svg
+          width="1200"
+          height="630"
+          viewBox="0 0 1200 630"
+          style={{ position: "absolute", left: 0, top: 0 }}
+        >
+          <rect x="440" y="30" width="100" height="300" fill="rgba(217,72,15,0.10)" />
+          <path d={TRACE} fill="none" stroke="#0a7a52" strokeWidth="5" strokeLinejoin="round" />
+        </svg>
+
+        <div style={{ display: "flex", alignItems: "center", gap: 18 }}>
           <div
             style={{
               display: "flex",
-              width: 64,
-              height: 64,
+              width: 60,
+              height: 60,
+              borderRadius: 999,
               alignItems: "center",
               justifyContent: "center",
-              border: "1px solid rgba(201,165,106,0.5)",
-              borderRadius: 8,
-              color: "#c9a56a",
-              fontSize: 30,
+              backgroundColor: "#0e1a24",
+              color: "#f4f6f7",
+              fontSize: 24,
               fontWeight: 700,
-              fontFamily: "serif",
             }}
           >
             HS
           </div>
-          <div
-            style={{
-              display: "flex",
-              color: "#8a8378",
-              fontSize: 20,
-              letterSpacing: "0.28em",
-              textTransform: "uppercase",
-            }}
-          >
-            Platform · SRE
-          </div>
-        </div>
-
-        <div style={{ display: "flex", flexDirection: "column", gap: 18 }}>
-          <div style={{ display: "flex", width: 90, height: 2, backgroundColor: "#c9a56a" }} />
-          <div
-            style={{
-              display: "flex",
-              color: "#e9e2d6",
-              fontSize: 76,
-              fontWeight: 600,
-              letterSpacing: "-0.02em",
-            }}
-          >
+          <div style={{ display: "flex", color: "#0e1a24", fontSize: 30, fontWeight: 600 }}>
             {profile.name}
           </div>
+        </div>
+
+        <div style={{ display: "flex", flexDirection: "column" }}>
           <div
             style={{
               display: "flex",
-              color: "#c9a56a",
-              fontSize: 30,
-              fontStyle: "italic",
-              fontFamily: "serif",
+              color: "#0e1a24",
+              fontSize: 100,
+              fontWeight: 700,
+              letterSpacing: "-0.04em",
+              lineHeight: 1,
             }}
           >
-            DevOps · SRE · Platform Engineering
+            I keep production quiet.
           </div>
-        </div>
-
-        <div
-          style={{
-            display: "flex",
-            justifyContent: "space-between",
-            color: "#8a8378",
-            fontSize: 19,
-            letterSpacing: "0.06em",
-          }}
-        >
-          <div style={{ display: "flex" }}>himanshusaini.online</div>
-          <div style={{ display: "flex" }}>Axis Bank · WizCommerce</div>
+          <div style={{ display: "flex", marginTop: 22, color: "#52616d", fontSize: 32 }}>
+            DevOps and SRE engineer at Axis Bank and WizCommerce
+          </div>
         </div>
       </div>
     ),

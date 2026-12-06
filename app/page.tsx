@@ -1,19 +1,13 @@
 import { BackToTop } from "@/components/back-to-top";
-import { CountUp } from "@/components/count-up";
-import { Pipeline } from "@/components/pipeline";
-import { Reveal } from "@/components/reveal";
-import { ScrollProgress } from "@/components/scroll-progress";
+import { CopyEmail } from "@/components/copy-email";
+import { IncidentChart } from "@/components/incident-chart";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
-import { StatusStrip } from "@/components/status-strip";
-import { Terminal } from "@/components/terminal";
-import { ToolMarquee } from "@/components/tool-marquee";
 import { getToolIcon } from "@/lib/tool-icons";
 import {
   caseStudies,
   credentials,
   experience,
-  marqueeTools,
   metrics,
   ownership,
   profile,
@@ -21,363 +15,317 @@ import {
   stack,
 } from "@/lib/content";
 
-// Console palette: one signature accent (gold) plus semantic status colors.
-// Current role = teal "operational", past role = muted.
-const jobDots = ["var(--teal)", "var(--mute)"];
-
-function ToolChip({ label }: { label: string }) {
+function Tool({ label }: { label: string }) {
   const tool = getToolIcon(label);
   return (
-    <span className="chip" style={tool ? { borderColor: `${tool.color}55` } : undefined}>
-      {tool ? (
-        <tool.Icon aria-hidden style={{ color: tool.color }} className="h-3.5 w-3.5" />
-      ) : (
-        <span className="dot" style={{ background: "var(--mute)" }} />
-      )}
+    <span className="inline-flex items-center gap-1.5 rounded-full border border-rule bg-card px-3 py-1 text-[0.82rem] text-ink">
+      {tool && <tool.Icon aria-hidden style={{ color: tool.color }} className="h-3.5 w-3.5" />}
       {label}
     </span>
   );
 }
 
+function SectionHead({ title, intro }: { title: string; intro?: string }) {
+  return (
+    <div className="grid gap-4 md:grid-cols-[1fr_1fr] md:items-end md:gap-12">
+      <h2 className="display text-[2.6rem] text-ink sm:text-6xl">{title}</h2>
+      {intro && <p className="max-w-md text-lg leading-relaxed text-slate">{intro}</p>}
+    </div>
+  );
+}
+
 export default function Home() {
+  const [current] = experience;
+
   return (
     <>
-      <ScrollProgress />
-      <SiteHeader />
-      <a href="#top" className="skip-link">
+      <a href="#main" className="skip-link">
         Skip to content
       </a>
-      <main id="top" className="flex-1">
-        <section className="mx-auto max-w-6xl px-6 pb-20 pt-16 md:px-8 md:pb-28 md:pt-24">
-          <p className="mb-6 font-mono text-[0.7rem] uppercase tracking-[0.32em] text-[var(--gold)]">
-            Available for Platform · SRE · DevOps · Consulting
+      <SiteHeader />
+      <main id="main" className="flex-1">
+        {/* ---------------- Hero ---------------- */}
+        <section id="top" className="mx-auto max-w-6xl px-5 pb-10 pt-10 md:px-8 md:pt-20">
+          <p className="inline-flex items-center gap-2 rounded-full bg-ok-soft px-3.5 py-1.5 text-sm font-medium text-ok">
+            <span className="live-dot h-2 w-2 rounded-full bg-ok" />
+            Open to platform roles and consulting work
           </p>
-          <h1 className="display max-w-4xl text-[2.7rem] font-medium leading-[1.08] tracking-tight text-[var(--bone)] sm:text-6xl md:text-7xl">
-            End-to-end ownership
-            <span className="grad-text italic"> of the path to production.</span>
+
+          <h1 className="display mt-8 max-w-5xl text-[3.6rem] text-ink sm:text-8xl lg:text-[8.5rem]">
+            I keep production quiet.
           </h1>
-          <div className="gold-rule mt-8" />
-          <div className="mt-10 grid gap-10 md:grid-cols-[1.4fr_0.8fr] md:items-end">
-            <p className="max-w-xl text-lg font-light leading-relaxed text-[var(--bone-dim)] md:text-xl">
-              {profile.name}. {profile.role}. {profile.summary}
-            </p>
-            <Terminal />
+          <div className="mt-10 grid gap-10 lg:grid-cols-[1.55fr_1fr] lg:items-start">
+            <div>
+              <p className=" max-w-[38rem] text-lg leading-relaxed text-slate sm:text-xl">
+                I&apos;m {profile.name}, a DevOps and SRE engineer. For three years I&apos;ve owned the
+                whole path to production at Axis Bank and WizCommerce: clusters, pipelines,
+                identity, cost and compliance. Then I answer the page when it breaks.
+              </p>
+              <div className="mt-9 flex flex-wrap items-center gap-3">
+                <a href={`mailto:${profile.email}`} className="btn btn-primary">
+                  Email me
+                </a>
+                <a href="#work" className="btn btn-ghost">
+                  See case studies
+                </a>
+                <a href={profile.resume} download className="link ml-2 text-[0.95rem] text-ink">
+                  Download résumé (PDF)
+                </a>
+              </div>
+            </div>
+
+            <aside className="rounded-3xl border border-rule bg-card p-6" aria-label="At a glance">
+              <dl className="space-y-5">
+                <div>
+                  <dt className="text-sm text-slate">Currently</dt>
+                  <dd className="heading mt-1 text-xl text-ink">
+                    {current.role}, {current.company}
+                  </dd>
+                  <dd className="text-sm text-slate">
+                    {current.place}, {current.about}
+                  </dd>
+                </div>
+                <div className="border-t border-rule pt-5">
+                  <dt className="text-sm text-slate">Certified</dt>
+                  {credentials.slice(0, 2).map((c) => (
+                    <dd key={c} className="mt-1.5 flex items-start gap-2 text-[0.95rem] text-ink">
+                      <svg aria-hidden="true" viewBox="0 0 24 24" className="mt-0.5 h-4 w-4 flex-shrink-0 text-ok" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+                        <path d="M5 12.5l4.5 4.5L19 7.5" />
+                      </svg>
+                      {c}
+                    </dd>
+                  ))}
+                </div>
+              </dl>
+            </aside>
           </div>
-          <div className="mt-12 flex flex-wrap gap-4">
-            <a
-              href="#contact"
-              className="rounded-sm bg-[var(--gold)] px-6 py-3 text-[0.72rem] uppercase tracking-[0.22em] text-[var(--ink)] transition hover:bg-[var(--gold-2)]"
-            >
-              Start a conversation
-            </a>
-            <a
-              href="#services"
-              className="rounded-sm border border-[var(--gold)]/40 px-6 py-3 text-[0.72rem] uppercase tracking-[0.22em] text-[var(--gold)] transition hover:border-[var(--gold)] hover:bg-[var(--gold)]/10"
-            >
-              Hire me for a project
-            </a>
-            <a
-              href="#work"
-              className="px-2 py-3 font-mono text-[0.72rem] uppercase tracking-[0.22em] text-[var(--mute)] transition hover:text-[var(--gold)]"
-            >
-              See the work →
-            </a>
+
+          <div className="mt-14">
+            <IncidentChart />
           </div>
         </section>
 
-        <StatusStrip />
-
-        <section id="impact" className="mx-auto max-w-6xl px-6 py-20 md:px-8 md:py-24">
-          <div className="mb-12 flex items-end justify-between gap-6">
-            <div>
-              <p className="font-mono text-[0.68rem] uppercase tracking-[0.3em] text-[var(--gold)]">
-                01 — Impact
-              </p>
-              <h2 className="display mt-3 text-4xl text-[var(--bone)] md:text-5xl">
-                Numbers that survived production
-              </h2>
-            </div>
-            <p className="hidden max-w-xs text-right text-sm leading-relaxed text-[var(--mute)] md:block">
-              Not lab scores. Bank-grade and SaaS-grade systems, owned through the incident.
-            </p>
-          </div>
-          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        {/* ---------------- Impact ---------------- */}
+        <section id="impact" className="mx-auto max-w-6xl px-5 py-16 md:px-8 md:py-24">
+          <SectionHead
+            title="Results from production"
+            intro="Measured on real banking and SaaS systems, not in a lab."
+          />
+          <ul className="mt-12 grid border-t border-rule sm:grid-cols-2 lg:grid-cols-4">
             {metrics.map((m, i) => (
-              <Reveal key={m.label} delay={i * 90} className="h-full">
-                <article className="panel panel-glow h-full p-6">
-                  <p className="display metric-num text-4xl text-[var(--gold)] md:text-5xl">
-                    <CountUp value={m.value} />
-                    <span className="ml-1 text-lg italic text-[var(--mute)]">{m.unit}</span>
-                  </p>
-                  <p className="mt-4 text-sm uppercase tracking-[0.16em] text-[var(--bone)]">
-                    {m.label}
-                  </p>
-                  <p className="mt-3 text-sm leading-relaxed text-[var(--mute)]">{m.detail}</p>
-                </article>
-              </Reveal>
+              <li
+                key={m.label}
+                className={`border-b border-rule py-7 sm:px-6 ${i % 2 === 0 ? "sm:pl-0" : "sm:border-l"} lg:border-b-0 ${i > 0 ? "lg:border-l" : ""} lg:pl-6 ${i === 0 ? "lg:!pl-0" : ""}`}
+              >
+                <p className="display num text-5xl text-ink md:text-6xl">{m.value}</p>
+                <p className="mt-1 text-sm text-slate">{m.unit}</p>
+                <p className="heading mt-5 text-lg text-ink">{m.label}</p>
+                <p className="mt-2 text-[0.95rem] leading-relaxed text-slate">{m.detail}</p>
+              </li>
             ))}
-          </div>
+          </ul>
         </section>
 
-        <section id="craft" className="border-y border-[var(--line)] bg-[var(--ink-2)]/60">
-          <div className="mx-auto max-w-6xl px-6 py-20 md:px-8 md:py-24">
-            <p className="font-mono text-[0.68rem] uppercase tracking-[0.3em] text-[var(--gold)]">
-              02 — Operating model
-            </p>
-            <h2 className="display mt-3 max-w-2xl text-4xl text-[var(--bone)] md:text-5xl">
-              I do not throw work over a wall.
-            </h2>
-            <p className="mt-5 max-w-2xl text-[var(--bone-dim)]">
-              Platform engineering as a single thread: design, automate, secure, observe. The same
-              person who writes the Helm chart answers the page.
-            </p>
-            <Pipeline stages={ownership} />
-          </div>
-        </section>
-
-        <section id="work" className="mx-auto max-w-6xl px-6 py-20 md:px-8 md:py-24">
-          <p className="font-mono text-[0.68rem] uppercase tracking-[0.3em] text-[var(--gold)]">
-            03 — Selected work
-          </p>
-          <h2 className="display mt-3 text-4xl text-[var(--bone)] md:text-5xl">
-            Case studies, not a tool dump
-          </h2>
-          <div className="mt-16 space-y-20">
-            {caseStudies.map((study, index) => (
-              <Reveal key={study.id}>
-                <article id={study.id} className="grid gap-10 lg:grid-cols-[0.9fr_1.1fr]">
-                  <div>
-                    <p className="font-mono text-[0.68rem] uppercase tracking-[0.24em] text-[var(--gold)]">
-                      {String(index + 1).padStart(2, "0")} · {study.kicker}
-                    </p>
-                    <h3 className="display mt-4 text-3xl leading-tight text-[var(--bone)] md:text-4xl">
-                      {study.title}
-                    </h3>
-                    <p className="mt-5 text-[var(--bone-dim)] leading-relaxed">{study.lede}</p>
-                    <div className="mt-8 grid grid-cols-2 gap-4">
-                      {study.impact.map((i) => (
-                        <div key={i.note} className="border-l border-[var(--line)] pl-4">
-                          <p className="display metric-num text-2xl text-[var(--gold)]">{i.stat}</p>
-                          <p className="mt-1 text-xs leading-relaxed text-[var(--mute)]">{i.note}</p>
-                        </div>
-                      ))}
-                    </div>
-                  </div>
-                  <div className="panel panel-glow p-7 md:p-9">
-                    <div className="space-y-4 text-sm leading-relaxed text-[var(--bone-dim)]">
-                      {study.narrative.map((p) => (
-                        <p key={p}>{p}</p>
-                      ))}
-                    </div>
-                    <div className="mt-8 flex flex-wrap gap-2">
-                      {study.stack.map((tag) => (
-                        <ToolChip key={tag} label={tag} />
-                      ))}
-                    </div>
-                  </div>
-                </article>
-              </Reveal>
-            ))}
-          </div>
-        </section>
-
-        <section id="stack" className="border-y border-[var(--line)] bg-[var(--ink-2)]/50">
-          <div className="mx-auto max-w-6xl px-6 py-20 md:px-8 md:py-24">
-            <p className="font-mono text-[0.68rem] uppercase tracking-[0.3em] text-[var(--gold)]">
-              04 — Instruments
-            </p>
-            <h2 className="display mt-3 text-4xl text-[var(--bone)] md:text-5xl">
-              The stack behind the outcomes
-            </h2>
-            <div className="mt-10">
-              <ToolMarquee items={marqueeTools} />
-            </div>
-            <div className="mt-12 grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
-              {stack.map((group, i) => (
-                <Reveal key={group.group} delay={(i % 3) * 90} className="h-full">
-                <article className="panel panel-glow h-full p-6">
-                  <h3 className="font-mono text-[0.68rem] uppercase tracking-[0.22em] text-[var(--mute)]">
-                    {group.group}
-                  </h3>
-                  <ul className="mt-4 space-y-2.5 text-sm text-[var(--bone-dim)]">
-                    {group.items.map((item) => {
-                      const tool = getToolIcon(item);
-                      return (
-                        <li
-                          key={`${group.group}-${item}`}
-                          className="flex items-center gap-2.5 border-b border-[var(--line)]/60 pb-2.5 last:border-0"
-                        >
-                          {tool ? (
-                            <tool.Icon
-                              aria-hidden
-                              style={{ color: tool.color }}
-                              className="h-4 w-4 flex-shrink-0"
-                            />
-                          ) : (
-                            <span className="dot" style={{ background: "var(--mute)" }} />
-                          )}
-                          {item}
-                        </li>
-                      );
-                    })}
-                  </ul>
-                </article>
-                </Reveal>
+        {/* ---------------- Process (a real sequence, so it is numbered) ---------------- */}
+        <section id="craft" className="bg-paper-2">
+          <div className="mx-auto max-w-6xl px-5 py-16 md:px-8 md:py-24">
+            <SectionHead
+              title="How I work"
+              intro="One person from design to the 2 a.m. page. The engineer who writes the Helm chart is the one who gets paged for it."
+            />
+            <ol className="mt-14 grid gap-5 md:grid-cols-2 lg:grid-cols-4">
+              {ownership.map((s, i) => (
+                <li key={s.step} className="relative rounded-3xl bg-card p-6">
+                  <span className="flex h-9 w-9 items-center justify-center rounded-full bg-ink text-sm font-semibold text-paper">
+                    {i + 1}
+                  </span>
+                  <h3 className="heading mt-6 text-2xl text-ink">{s.title}</h3>
+                  <p className="mt-3 text-[0.95rem] leading-relaxed text-slate">{s.copy}</p>
+                </li>
               ))}
-            </div>
+            </ol>
           </div>
         </section>
 
-        <section id="services" className="mx-auto max-w-6xl px-6 py-20 md:px-8 md:py-24">
-          <div className="mb-12 flex items-end justify-between gap-6">
-            <div>
-              <p className="font-mono text-[0.68rem] uppercase tracking-[0.3em] text-[var(--gold)]">
-                05 — For organizations
-              </p>
-              <h2 className="display mt-3 max-w-2xl text-4xl text-[var(--bone)] md:text-5xl">
-                Consulting &amp; fractional platform engineering
-              </h2>
-            </div>
-            <p className="hidden max-w-xs text-right text-sm leading-relaxed text-[var(--mute)] md:block">
-              Project-based builds or an ongoing retainer — brought in where the platform needs a
-              senior owner, not another meeting.
-            </p>
+        {/* ---------------- Work ---------------- */}
+        <section id="work" className="mx-auto max-w-6xl px-5 py-16 md:px-8 md:py-24">
+          <SectionHead
+            title="Selected work"
+            intro="Two production roles and two lab builds. What the problem was, what I changed, and what it did."
+          />
+          <div className="mt-14 space-y-6">
+            {caseStudies.map((study) => (
+              <article
+                key={study.id}
+                id={study.id}
+                className="grid gap-8 rounded-3xl border border-rule bg-card p-6 sm:p-9 lg:grid-cols-[1fr_1.35fr] lg:gap-14"
+              >
+                <div>
+                  <p className="text-[0.95rem] text-slate">
+                    <span className="font-semibold text-ink">{study.org}</span>, {study.period}
+                  </p>
+                  <h3 className="heading mt-3 text-3xl text-ink md:text-[2.4rem]">{study.title}</h3>
+                  <p className="mt-4 text-lg leading-relaxed text-slate">{study.lede}</p>
+                  <dl className="mt-8 grid grid-cols-2 gap-x-6 gap-y-6">
+                    {study.impact.map((i) => (
+                      <div key={i.note}>
+                        <dt className="display num text-4xl text-ok">{i.stat}</dt>
+                        <dd className="mt-1.5 text-sm leading-snug text-slate">{i.note}</dd>
+                      </div>
+                    ))}
+                  </dl>
+                </div>
+                <div className="flex flex-col justify-between gap-8 lg:border-l lg:border-rule lg:pl-14">
+                  <div className="space-y-4 text-[1.02rem] leading-[1.7] text-ink/85">
+                    {study.narrative.map((p) => (
+                      <p key={p}>{p}</p>
+                    ))}
+                  </div>
+                  <div>
+                    <p className="sr-only">Tools used</p>
+                    <div className="flex flex-wrap gap-2">
+                      {study.stack.map((tag) => (
+                        <Tool key={tag} label={tag} />
+                      ))}
+                    </div>
+                  </div>
+                </div>
+              </article>
+            ))}
           </div>
-          <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-            {services.map((s, i) => (
-              <Reveal key={s.title} delay={(i % 3) * 90} className="h-full">
-              <article className="panel panel-glow flex h-full flex-col p-6">
-                <span
-                  className="dot mb-4"
-                  style={{ background: "var(--gold)", boxShadow: "0 0 14px rgba(201, 165, 106, 0.8)" }}
-                />
-                <h3 className="display text-xl text-[var(--bone)]">{s.title}</h3>
-                <p className="mt-3 flex-1 text-sm leading-relaxed text-[var(--mute)]">{s.copy}</p>
-                <ul className="mt-5 space-y-1.5 border-t border-[var(--line)] pt-4">
+        </section>
+
+        {/* ---------------- Stack ---------------- */}
+        <section id="stack" className="border-y border-rule bg-card">
+          <div className="mx-auto max-w-6xl px-5 py-16 md:px-8 md:py-24">
+            <SectionHead title="Tools I use every week" />
+            <dl className="mt-12">
+              {stack.map((group) => (
+                <div
+                  key={group.group}
+                  className="grid gap-3 border-t border-rule py-6 md:grid-cols-[14rem_1fr] md:gap-8"
+                >
+                  <dt className="heading text-xl text-ink">{group.group}</dt>
+                  <dd className="flex flex-wrap gap-2">
+                    {group.items.map((item) => (
+                      <Tool key={`${group.group}-${item}`} label={item} />
+                    ))}
+                  </dd>
+                </div>
+              ))}
+            </dl>
+          </div>
+        </section>
+
+        {/* ---------------- Services ---------------- */}
+        <section id="services" className="mx-auto max-w-6xl px-5 py-16 md:px-8 md:py-24">
+          <SectionHead
+            title="Work with me"
+            intro="Fixed-scope projects or a monthly retainer, for teams that need a senior owner for their platform."
+          />
+          <div className="mt-14 grid gap-x-14 sm:grid-cols-2">
+            {services.map((s) => (
+              <article key={s.title} className="border-t border-rule py-8">
+                <h3 className="heading text-2xl text-ink">{s.title}</h3>
+                <p className="mt-3 max-w-prose leading-relaxed text-slate">{s.copy}</p>
+                <ul className="mt-5 space-y-2">
                   {s.deliverables.map((d) => (
-                    <li
-                      key={d}
-                      className="text-xs leading-relaxed text-[var(--bone-dim)] before:mr-2 before:text-[var(--mute)] before:content-['—']"
-                    >
+                    <li key={d} className="flex items-start gap-2.5 text-[0.95rem] text-ink">
+                      <svg aria-hidden="true" viewBox="0 0 24 24" className="mt-1 h-3.5 w-3.5 flex-shrink-0 text-ok" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round">
+                        <path d="M5 12.5l4.5 4.5L19 7.5" />
+                      </svg>
                       {d}
                     </li>
                   ))}
                 </ul>
               </article>
-              </Reveal>
             ))}
           </div>
-          <div className="mt-10 flex flex-wrap items-center gap-4 border-t border-[var(--line)] pt-8">
-            <p className="text-sm text-[var(--bone-dim)]">
+          <div className="mt-6 flex flex-col items-start gap-5 rounded-3xl bg-ok-soft p-7 sm:flex-row sm:items-center sm:justify-between sm:p-9">
+            <p className="heading max-w-xl text-2xl text-ink">
               Have a platform problem that needs an owner, not another vendor call?
             </p>
-            <a
-              href="#contact"
-              className="rounded-sm bg-[var(--gold)] px-5 py-2.5 text-[0.7rem] uppercase tracking-[0.2em] text-[var(--ink)] transition hover:bg-[var(--gold-2)]"
-            >
-              Let&apos;s talk
+            <a href="#contact" className="btn btn-primary flex-shrink-0">
+              Tell me about it
             </a>
           </div>
         </section>
 
-        <section className="border-t border-[var(--line)] bg-[var(--ink-2)]/40">
-          <div className="mx-auto max-w-6xl px-6 py-20 md:px-8 md:py-24">
-            <div className="grid gap-16 lg:grid-cols-2">
-              <Reveal>
-              <div>
-                <p className="font-mono text-[0.68rem] uppercase tracking-[0.3em] text-[var(--gold)]">
-                  06 — Path
-                </p>
-                <h2 className="display mt-3 text-4xl text-[var(--bone)]">Experience</h2>
-                <ol className="mt-10 space-y-8">
-                  {experience.map((job, i) => {
-                    const dot = jobDots[i % jobDots.length];
-                    return (
-                      <li key={job.company} className="grid grid-cols-[auto_1fr] gap-5">
-                        <span
-                          className={`mt-2 h-2 w-2 rounded-full${i === 0 ? " pulse-dot" : ""}`}
-                          style={{ background: dot }}
-                        />
-                        <div>
-                          <p className="display text-2xl text-[var(--bone)]">{job.company}</p>
-                          <p className="mt-1 text-sm" style={{ color: dot }}>
-                            {job.role}
-                          </p>
-                          <p className="mt-2 font-mono text-[0.68rem] uppercase tracking-[0.16em] text-[var(--mute)]">
-                            {job.dates} · {job.place}
-                          </p>
-                        </div>
-                      </li>
-                    );
-                  })}
-                </ol>
-              </div>
-              </Reveal>
-              <Reveal delay={120}>
-              <div>
-                <p className="font-mono text-[0.68rem] uppercase tracking-[0.3em] text-[var(--gold)]">
-                  07 — Proof
-                </p>
-                <h2 className="display mt-3 text-4xl text-[var(--bone)]">Credentials</h2>
-                <ul className="mt-10 space-y-5">
-                  {credentials.map((c) => (
-                    <li
-                      key={c}
-                      className="border-t border-[var(--line)] pt-5 text-[var(--bone-dim)] first:border-0 first:pt-0"
-                    >
-                      {c}
-                    </li>
-                  ))}
-                </ul>
-              </div>
-              </Reveal>
+        {/* ---------------- About: experience + credentials ---------------- */}
+        <section id="about" className="border-t border-rule">
+          <div className="mx-auto grid max-w-6xl gap-14 px-5 py-16 md:px-8 md:py-24 lg:grid-cols-2">
+            <div>
+              <h2 className="display text-[2.6rem] text-ink sm:text-6xl">Experience</h2>
+              <ol className="relative mt-10 space-y-10 border-l-2 border-rule pl-8">
+                {experience.map((job, i) => (
+                  <li key={job.company} className="relative">
+                    <span
+                      className={`absolute -left-[2.45rem] top-1.5 h-4 w-4 rounded-full border-[3px] border-paper ${
+                        i === 0 ? "bg-ok" : "bg-slate"
+                      }`}
+                      aria-hidden="true"
+                    />
+                    <p className="text-sm text-slate num">{job.dates}</p>
+                    <h3 className="heading mt-1 text-3xl text-ink">{job.company}</h3>
+                    <p className="mt-1 text-ink">{job.role}</p>
+                    <p className="mt-1 text-[0.95rem] text-slate">
+                      {job.place}. {job.about}.
+                    </p>
+                  </li>
+                ))}
+              </ol>
+            </div>
+            <div>
+              <h2 className="display text-[2.6rem] text-ink sm:text-6xl">Credentials</h2>
+              <ul className="mt-10 space-y-3">
+                {credentials.map((c) => (
+                  <li key={c} className="rounded-2xl border border-rule bg-card px-5 py-4 text-ink">
+                    {c}
+                  </li>
+                ))}
+              </ul>
             </div>
           </div>
         </section>
 
-        <section id="contact" className="border-t border-[var(--line)]">
-          <div className="mx-auto max-w-6xl px-6 py-20 md:px-8 md:py-28">
-            <Reveal>
-            <p className="font-mono text-[0.68rem] uppercase tracking-[0.3em] text-[var(--gold)]">
-              08 — Contact
-            </p>
-            <h2 className="display mt-4 max-w-3xl text-4xl leading-tight text-[var(--bone)] md:text-6xl">
-              If the platform is still a{" "}
-              <span className="grad-text italic">collection of heroes</span>, let&apos;s make it a
-              system.
+        {/* ---------------- Contact ---------------- */}
+        <section id="contact" className="bg-ink text-white">
+          <div className="mx-auto max-w-6xl px-5 py-20 md:px-8 md:py-32">
+            <h2 className="display max-w-4xl text-[3rem] sm:text-7xl lg:text-[6.5rem]">
+              Noisy platform? Let&apos;s make it quiet.
             </h2>
-            </Reveal>
-            <div className="mt-12 flex flex-wrap gap-x-10 gap-y-4 text-sm">
-              <a className="text-[var(--gold)] hover:text-[var(--gold-2)]" href={`mailto:${profile.email}`}>
+            <p className="mt-8 max-w-xl text-lg leading-relaxed text-white/70">
+              Tell me what keeps paging your team. I usually reply within a day.
+            </p>
+            <div className="mt-10 flex flex-wrap items-center gap-4">
+              <a
+                href={`mailto:${profile.email}`}
+                className="heading break-all text-2xl text-white underline decoration-white/30 decoration-2 underline-offset-[0.25em] transition hover:decoration-[#5fd3a5] sm:text-4xl"
+              >
                 {profile.email}
               </a>
-              <a className="text-[var(--bone-dim)] transition hover:text-[var(--gold-2)]" href={`tel:+917000533408`}>
-                {profile.phone}
-              </a>
-              <a
-                className="text-[var(--bone-dim)] transition hover:text-[var(--gold-2)]"
-                href={profile.linkedin}
-                target="_blank"
-                rel="noreferrer"
-              >
-                LinkedIn
-              </a>
-              <a
-                className="text-[var(--bone-dim)] transition hover:text-[var(--gold-2)]"
-                href={profile.github}
-                target="_blank"
-                rel="noreferrer"
-              >
-                GitHub
-              </a>
-              <a
-                className="text-[var(--bone-dim)] transition hover:text-[var(--gold-2)]"
-                href={profile.resume}
-                download
-              >
-                Download résumé
-              </a>
+              <CopyEmail email={profile.email} />
             </div>
+            <ul className="mt-14 grid gap-px overflow-hidden rounded-2xl bg-white/10 sm:grid-cols-4">
+              {[
+                { label: "Phone", value: profile.phone, href: "tel:+917000533408" },
+                { label: "LinkedIn", value: "himanshusaini70", href: profile.linkedin, external: true },
+                { label: "GitHub", value: "HimanshuSaini70", href: profile.github, external: true },
+                { label: "Résumé", value: "Download PDF", href: profile.resume, download: true },
+              ].map((l) => (
+                <li key={l.label} className="bg-ink">
+                  <a
+                    href={l.href}
+                    {...(l.external ? { target: "_blank", rel: "noreferrer" } : {})}
+                    {...(l.download ? { download: true } : {})}
+                    className="block h-full p-5 transition hover:bg-ink-2"
+                  >
+                    <span className="block text-sm text-white/55">{l.label}</span>
+                    <span className="mt-1 block text-white">{l.value}</span>
+                  </a>
+                </li>
+              ))}
+            </ul>
           </div>
         </section>
       </main>

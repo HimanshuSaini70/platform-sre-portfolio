@@ -3,19 +3,19 @@
 import { useEffect, useState } from "react";
 import { profile } from "@/lib/content";
 
-// Same order as the page sections: 01 Impact → 02 Craft → 03 Work → 04 Stack → 05 Services → 08 Contact
 const links = [
-  { href: "#impact", label: "Impact" },
-  { href: "#craft", label: "Craft" },
   { href: "#work", label: "Work" },
+  { href: "#craft", label: "Process" },
   { href: "#stack", label: "Stack" },
   { href: "#services", label: "Services" },
+  { href: "#about", label: "About" },
   { href: "#contact", label: "Contact" },
 ];
 
 export function SiteHeader() {
   const [open, setOpen] = useState(false);
   const [active, setActive] = useState("");
+  const [scrolled, setScrolled] = useState(false);
 
   useEffect(() => {
     const observer = new IntersectionObserver(
@@ -30,7 +30,13 @@ export function SiteHeader() {
       const el = document.getElementById(link.href.slice(1));
       if (el) observer.observe(el);
     }
-    return () => observer.disconnect();
+    const onScroll = () => setScrolled(window.scrollY > 8);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => {
+      observer.disconnect();
+      window.removeEventListener("scroll", onScroll);
+    };
   }, []);
 
   useEffect(() => {
@@ -43,53 +49,55 @@ export function SiteHeader() {
   }, [open]);
 
   return (
-    <header className="sticky top-0 z-40 border-b border-[var(--line)] bg-[#0a0908]/80 backdrop-blur-md">
-      <div className="mx-auto flex max-w-6xl items-center justify-between px-6 py-4 md:px-8">
-        <a href="#top" className="flex items-baseline gap-3">
-          <span className="display grad-text text-xl font-semibold tracking-tight">HS</span>
-          <span className="hidden text-[0.7rem] uppercase tracking-[0.28em] text-[var(--mute)] sm:inline">
-            Platform · SRE
+    <header
+      className={`sticky top-0 z-40 transition-[background-color,border-color] duration-200 ${
+        scrolled || open
+          ? "border-b border-rule bg-paper/85 backdrop-blur-md"
+          : "border-b border-transparent bg-paper"
+      }`}
+    >
+      <div className="mx-auto flex max-w-6xl items-center justify-between px-5 py-4 md:px-8">
+        <a href="#top" className="group flex items-center gap-2.5" aria-label="Himanshu Saini, back to top">
+          <span className="flex h-8 w-8 items-center justify-center rounded-full bg-ink text-[0.8rem] font-bold text-paper transition-colors group-hover:bg-ok">
+            HS
           </span>
+          <span className="heading text-[1.05rem] text-ink">{profile.name}</span>
         </a>
 
-        <nav className="hidden items-center gap-5 sm:flex md:gap-8" aria-label="Sections">
+        <nav className="hidden items-center gap-7 lg:flex" aria-label="Sections">
           {links.map((link) => (
             <a
               key={link.href}
               href={link.href}
               className={`nav-link${active === link.href.slice(1) ? " active" : ""}`}
+              aria-current={active === link.href.slice(1) ? "true" : undefined}
             >
               {link.label}
             </a>
           ))}
-          <a
-            href={profile.resume}
-            download
-            className="rounded-sm border border-[var(--gold)]/40 px-3 py-1.5 text-[0.68rem] uppercase tracking-[0.2em] text-[var(--gold)] transition hover:bg-[var(--gold)] hover:text-[var(--ink)]"
-          >
-            Resume
+          <a href={profile.resume} download className="btn btn-ghost !px-4 !py-2 text-sm">
+            Résumé
           </a>
         </nav>
 
         <button
           type="button"
-          className="flex items-center justify-center rounded-sm border border-[var(--line)] p-2 text-[var(--bone)] transition hover:border-[var(--gold)]/50 hover:text-[var(--gold)] sm:hidden"
+          className="flex h-10 w-10 items-center justify-center rounded-full border border-rule text-ink transition hover:border-ink lg:hidden"
           aria-expanded={open}
           aria-controls="mobile-nav"
           aria-label={open ? "Close menu" : "Open menu"}
           onClick={() => setOpen((v) => !v)}
         >
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
             {open ? (
               <>
-                <line x1="5" y1="5" x2="19" y2="19" />
-                <line x1="19" y1="5" x2="5" y2="19" />
+                <line x1="6" y1="6" x2="18" y2="18" />
+                <line x1="18" y1="6" x2="6" y2="18" />
               </>
             ) : (
               <>
-                <line x1="4" y1="7" x2="20" y2="7" />
-                <line x1="4" y1="12" x2="20" y2="12" />
-                <line x1="4" y1="17" x2="20" y2="17" />
+                <line x1="4" y1="8" x2="20" y2="8" />
+                <line x1="4" y1="16" x2="20" y2="16" />
               </>
             )}
           </svg>
@@ -97,27 +105,23 @@ export function SiteHeader() {
       </div>
 
       {open && (
-        <nav
-          id="mobile-nav"
-          aria-label="Sections"
-          className="flex flex-col border-t border-[var(--line)] px-6 pb-4 pt-2 sm:hidden"
-        >
-          {links.map((link) => (
-            <a
-              key={link.href}
-              href={link.href}
-              className={`nav-link py-2.5${active === link.href.slice(1) ? " active" : ""}`}
-              onClick={() => setOpen(false)}
-            >
-              {link.label}
-            </a>
-          ))}
-          <a
-            href={profile.resume}
-            download
-            className="mt-2 rounded-sm border border-[var(--gold)]/40 px-3 py-1.5 text-center text-[0.68rem] uppercase tracking-[0.2em] text-[var(--gold)] transition hover:bg-[var(--gold)] hover:text-[var(--ink)]"
-          >
-            Resume
+        <nav id="mobile-nav" aria-label="Sections" className="border-t border-rule px-5 pb-6 pt-2 lg:hidden">
+          <ul className="flex flex-col">
+            {links.map((link) => (
+              <li key={link.href}>
+                <a
+                  href={link.href}
+                  className="heading flex items-center justify-between border-b border-rule py-3.5 text-2xl text-ink"
+                  onClick={() => setOpen(false)}
+                >
+                  {link.label}
+                  {active === link.href.slice(1) && <span className="h-2 w-2 rounded-full bg-ok" />}
+                </a>
+              </li>
+            ))}
+          </ul>
+          <a href={profile.resume} download className="btn btn-primary mt-5 w-full justify-center">
+            Download résumé
           </a>
         </nav>
       )}
